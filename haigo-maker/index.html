@@ -1,0 +1,2785 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>配合メーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --surface-2: #f6f7f9;
+  --ink: #16181d;
+  --muted: #5d6572;
+  --line: #dde1e8;
+  --accent: #e4571d;
+  --accent-ink: #ffffff;
+  --accent-soft: #fdeee5;
+  --teal: #0e7c7b;
+  --teal-soft: #e2f2f1;
+  --base-seg: #2b3440;
+  --shadow: 0 1px 2px rgba(20,24,32,.05), 0 8px 24px rgba(20,24,32,.06);
+  --radius: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101216;
+    --surface: #1a1d23;
+    --surface-2: #22262f;
+    --ink: #f2f3f5;
+    --muted: #9aa3b2;
+    --line: #2c313c;
+    --accent: #ff7a33;
+    --accent-ink: #1a1208;
+    --accent-soft: #35231a;
+    --teal: #3ec6c3;
+    --teal-soft: #17302f;
+    --base-seg: #c8cfda;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  font-weight: 500;
+  line-height: 1.55;
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  touch-action: manipulation;
+}
+button, input, select, textarea, a, summary, [role="button"] { font: inherit; color: inherit; touch-action: manipulation; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.chip, .seg button { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px 110px; }
+@media (min-width: 900px) { .wrap { padding: 28px 24px 96px; } }
+
+.toprow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 16px; }
+.toprow p { margin: 0; color: var(--muted); font-size: 14px; flex: 1 1 220px; }
+.toprow p strong { color: var(--ink); }
+.seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button {
+  border: 0; background: transparent; border-radius: 999px; padding: 8px 14px;
+  font-size: 13.5px; font-weight: 700; color: var(--muted); min-height: 38px; white-space: nowrap;
+}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+@media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { background: var(--ink); color: #101216; } }
+
+/* ヘッダーの「配合／カラー」切り替え：画面の一番上に大きく置く */
+.view-switch {
+  display: flex; gap: 4px; padding: 4px; margin-bottom: 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+.view-switch button {
+  flex: 1 1 0; border: 0; background: transparent; border-radius: 999px;
+  padding: 12px 16px; min-height: 54px;
+  font-size: 18px; font-weight: 900; letter-spacing: .06em; color: var(--muted);
+}
+.view-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.view-switch button:active { transform: scale(.98); }
+.view-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+section[hidden] { display: none !important; }
+
+.grid { display: grid; gap: 16px; align-items: start; grid-template-columns: minmax(0, 1fr); }
+.card { min-width: 0; }
+@media (min-width: 900px) { .grid { grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); } }
+.col { display: grid; gap: 16px; min-width: 0; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 18px;
+}
+.card h2 { margin: 0 0 4px; font-size: 15px; font-weight: 900; letter-spacing: 0; display: flex; align-items: center; }
+.card .sub { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+/* 説明文は折りたたみ：普段は閉じていて「説明」をタップすると開く */
+.fold-note { margin: 4px 0 12px; }
+.fold-note > summary {
+  list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 900; color: var(--muted);
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 10px; min-height: 30px;
+}
+.fold-note > summary::-webkit-details-marker { display: none; }
+.fold-note > summary::after {
+  content: "\25BE"; font-size: 11px; line-height: 1; transition: transform .2s ease;
+}
+.fold-note[open] > summary { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.fold-note[open] > summary::after { transform: rotate(180deg); }
+.fold-note > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fold-note > p { margin-top: 8px; }
+.fold-note > .sub { margin: 8px 0 2px; }
+.fold-note.note-fold { margin: 10px 0 0; }
+.toprow .fold-note { margin: 0; flex: 1 1 220px; }
+.toprow .fold-note > p { color: var(--muted); font-size: 14px; margin: 8px 0 2px; }
+.step-no {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 21px; height: 21px; border-radius: 50%; margin-right: 6px; line-height: 1;
+  background: var(--accent); color: var(--accent-ink);
+  font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 700;
+}
+.amount-card { margin-bottom: 16px; border: 1.5px solid var(--accent); }
+.amount-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 10px; }
+.amount-head .fold-note { margin: 0; flex: none; }
+.amount-head .fold-note[open] { flex: 1 1 100%; }
+.amount-head h2 { font-size: 17px; flex: 1 1 auto; min-width: 0; }
+/* 全セクション共通：説明ボタンはタイトルと同じ行・右側に置く */
+.card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 8px; margin-bottom: 12px; }
+.card-head h2 { margin: 0; flex: 1 1 auto; min-width: 0; }
+.card-head .fold-note { margin: 0; flex: none; }
+.card-head .fold-note[open] { flex: 1 1 100%; }
+.amount-card .sub { margin: 6px 0 4px; }
+.amount-inner { max-width: 920px; margin: 0 auto; }
+.amount-card .amount-row { margin-top: 8px; }
+.amount-card .amount-box { background: var(--accent-soft); border-color: var(--accent); }
+.amount-card .amount-label { font-size: 14px; font-weight: 900; color: var(--ink); }
+
+.base-unit-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.base-unit-row .lbl { font-size: 13px; font-weight: 900; color: var(--muted); }
+.base-row { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; background: var(--surface); }
+.base-row-top { display: flex; align-items: center; gap: 6px; }
+.base-select {
+  flex: 1 1 auto; width: 100%; max-width: 100%; min-width: 0; min-height: 48px;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface-2); font-size: 16px; font-weight: 900; padding: 8px 8px 8px 10px;
+  white-space: nowrap; overflow: hidden; letter-spacing: -0.01em;
+}
+.base-select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.base-select option, #addBaseSelect option { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.base-share-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.base-share-row .lbl { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.share-box {
+  display: flex; align-items: baseline; justify-content: center; gap: 3px; flex: none;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px;
+}
+.share-box input {
+  border: 0; background: transparent; text-align: right; width: 3.2em;
+  font-family: "IBM Plex Mono", monospace; font-size: 24px; font-weight: 700; padding: 0; line-height: 1.3;
+}
+.share-box input:focus { outline: none; }
+.share-box .unit { font-weight: 900; color: var(--muted); font-size: 13px; }
+.base-g { margin-left: auto; text-align: right; }
+.base-g .g { font-family: "IBM Plex Mono", monospace; font-size: 26px; font-weight: 700; line-height: 1.15; }
+.base-g .g small { font-size: 13px; color: var(--muted); font-weight: 600; }
+.base-g .share-pct { font-size: 12px; color: var(--muted); font-family: "IBM Plex Mono", monospace; }
+.base-name-edit { display: flex; align-items: center; gap: 2px; margin-top: 6px; }
+.base-name-edit .lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.base-name-input {
+  border: 0; border-bottom: 1.5px dashed var(--line); background: transparent;
+  font-size: 14px; font-weight: 700; padding: 2px; border-radius: 6px 6px 0 0;
+  flex: 1; min-width: 0; min-height: 34px;
+}
+.base-name-input:focus { outline: none; border-bottom: 1.5px solid var(--accent); background: var(--accent-soft); }
+#addBaseSelect {
+  width: 100%; max-width: 100%; min-width: 0; min-height: 52px; border: 1.5px dashed var(--accent); border-radius: 14px;
+  background: var(--accent-soft); color: var(--accent); font-size: 16px; font-weight: 900; padding: 10px 10px 10px 12px;
+  white-space: nowrap; overflow: hidden; letter-spacing: -0.01em; margin-bottom: 12px;
+}
+#addBaseSelect:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+#baseDropdownBtn { margin-bottom: 12px; }
+#baseDropdownPanel { margin-top: -2px; margin-bottom: 12px; }
+#baseDropdownPanel .drug-check-list { margin-bottom: 8px; }
+.base-custom-row { margin-top: 4px; }
+.base-mix-summary {
+  margin-top: 12px; background: var(--teal-soft); border-radius: 12px; padding: 11px 14px;
+  font-size: 14px; font-weight: 700;
+}
+.base-mix-summary b { font-family: "IBM Plex Mono", monospace; }
+.base-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.base-quick .lbl { font-size: 12.5px; font-weight: 900; color: var(--muted); }
+/* 基剤ミックスのプリセット（旧「よくある混ぜ方」）：タップで適用、鉛筆ボタンで編集 */
+.mix-presets { margin-top: 12px; }
+.mix-presets > .lbl { display: block; font-size: 12.5px; font-weight: 900; color: var(--muted); margin-bottom: 8px; }
+.mix-preset-row { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+.mix-apply { flex: 1 1 auto; min-width: 0; justify-content: flex-start; text-align: left; }
+.mix-apply span { overflow-wrap: anywhere; }
+.mix-editor { border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 12px; padding: 12px; margin: 0 0 10px; }
+.mix-editor-lbl { display: block; font-size: 12.5px; font-weight: 900; color: var(--muted); }
+.mix-name-input {
+  width: 100%; min-height: 44px; margin-top: 4px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  padding: 8px 10px; font-size: 15px; font-weight: 700; color: var(--ink);
+}
+.mix-name-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mix-editor-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.mix-editor-row .lbl { font-size: 12.5px; font-weight: 900; color: var(--muted); }
+.mix-base-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.mix-base-select {
+  flex: 1 1 auto; min-width: 0; min-height: 44px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  font-size: 15px; font-weight: 700; padding: 6px 8px;
+}
+.mix-base-select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mix-custom-name {
+  width: 100%; min-height: 40px; margin-top: 6px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  padding: 6px 10px; font-size: 15px; font-weight: 700; color: var(--ink);
+}
+.mix-custom-name:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mix-editor-note { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+.mix-editor .preset-actions { margin-top: 12px; }
+.edit-btn {
+  border: 0; background: transparent; color: var(--muted); flex: none;
+  width: 38px; height: 38px; border-radius: 10px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.edit-btn svg { width: 17px; height: 17px; }
+.edit-btn:active { background: var(--accent-soft); color: var(--accent); }
+.ph-badge {
+  flex: none; white-space: nowrap;
+  font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 700;
+  background: var(--teal-soft); color: var(--teal); border-radius: 999px; padding: 3px 8px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip {
+  border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px;
+  padding: 8px 13px; font-size: 13.5px; font-weight: 700; min-height: 38px;
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.chip:active { transform: scale(.97); }
+.chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.chip .cdot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.chip .meta { font-size: 11.5px; font-weight: 700; color: var(--muted); font-family: "IBM Plex Mono", monospace; }
+.chip.on .meta { color: var(--accent); }
+.amount-row { display: flex; align-items: stretch; gap: 10px; margin-top: 18px; }
+.amount-box {
+  flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 6px;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 8px 10px;
+  min-width: 0;
+}
+.amount-box input {
+  border: 0; background: transparent; text-align: right; width: 4.2em; max-width: 100%;
+  font-family: "IBM Plex Mono", monospace; font-size: 44px; font-weight: 700; line-height: 1.1; padding: 0;
+}
+.amount-box input:focus { outline: none; }
+.amount-box .unit { font-size: 20px; font-weight: 900; color: var(--muted); }
+.amount-box:focus-within { border-color: var(--accent); }
+.amount-hint { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 8px; }
+.mode-seg-row { display: flex; justify-content: center; margin-top: 12px; }
+/* 設定ボタンは画面右下（フッターバーの右端）に固定配置する */
+.page-topbar { margin: 0; }
+.page-topbar .settings-btn {
+  position: fixed; right: 16px; z-index: 21;
+  bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  background: var(--surface); box-shadow: var(--shadow);
+}
+/* 基剤合計量の入力欄と「計算の向き」は常に同じ行（一行）に並べる */
+.amount-main-row { display: flex; align-items: center; gap: 12px 18px; flex-wrap: nowrap; margin-top: 6px; }
+.amount-field { flex: 1 1 auto; min-width: 0; }
+.amount-field .amount-row { margin-top: 0; }
+.amount-side {
+  flex: 0 0 auto; min-width: 0;
+  display: flex; flex-wrap: nowrap; align-items: flex-end; gap: 10px 14px;
+}
+.amount-side .seg { flex: none; }
+.ctl-group { display: grid; gap: 4px; }
+.ctl-label { font-size: 11.5px; font-weight: 900; color: var(--muted); letter-spacing: .02em; }
+.seg-compact button { padding: 7px 11px; font-size: 13px; min-height: 36px; }
+.settings-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px;
+  padding: 8px 16px; min-height: 38px; font-size: 13.5px; font-weight: 900; color: var(--ink);
+}
+.settings-btn svg { width: 16px; height: 16px; flex: none; }
+.settings-btn[aria-expanded="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+@media (prefers-color-scheme: dark) { .settings-btn[aria-expanded="true"] { color: #101216; } }
+.settings-btn:active { transform: scale(.97); }
+.settings-panel {
+  position: fixed; right: 16px; z-index: 26;
+  bottom: calc(62px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  width: min(360px, calc(100vw - 32px));
+  margin: 0; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface); padding: 13px 15px;
+  display: grid; gap: 12px; box-shadow: var(--shadow);
+}
+.settings-panel .settings-note { margin: 0; }
+.settings-panel[hidden] { display: none; }
+.settings-row { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
+.settings-row .ctl-label { font-size: 12.5px; }
+.settings-note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+/* 狭い画面でも入力欄と計算の向きは同じ行に収める（文字と余白を詰める） */
+@media (max-width: 700px) {
+  .amount-main-row { gap: 8px 10px; }
+  .amount-side .seg-compact button { padding: 6px 8px; font-size: 12px; min-height: 34px; }
+  .amount-box { padding: 6px 8px; gap: 4px; }
+}
+@media (max-width: 400px) {
+  .amount-side .seg-compact button { padding: 5px 6px; font-size: 11px; }
+  .amount-side .ctl-label { font-size: 10.5px; }
+  .amount-main-row .amount-box input { width: 2.9em; font-size: calc(30px * var(--font-scale)); }
+}
+.amount-label { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 6px; }
+.derived { margin-top: 12px; font-size: 14px; color: var(--muted); text-align: center; }
+.derived strong { color: var(--ink); font-family: "IBM Plex Mono", monospace; font-size: 17px; }
+
+/* プリセット・セクション全体の折りたたみ：初期状態は見出しだけ表示し、タップで開く */
+.preset-section-heading, .silk-section-heading { margin: 0; }
+.preset-section-toggle, .silk-section-toggle {
+  width: 100%; display: flex; align-items: center; gap: 8px;
+  text-align: left; border: 0; background: transparent;
+  padding: 6px 2px; min-height: 48px; font: inherit; font-weight: 900; color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.preset-section-toggle:active, .silk-section-toggle:active { background: var(--accent-soft); border-radius: 10px; }
+.preset-section-toggle:focus-visible, .silk-section-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+.preset-section-toggle .preset-section-title, .silk-section-toggle .silk-section-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.preset-section-toggle .chev, .silk-section-toggle .chev { flex: none; color: var(--muted); transition: transform .2s ease; }
+.preset-card.open .preset-section-toggle .chev, .silk-card.open .silk-section-toggle .chev { transform: rotate(180deg); }
+.preset-section-body, .silk-section-body { margin-top: 10px; }
+.preset-section-body[hidden], .silk-section-body[hidden] { display: none; }
+.preset-section-body .preset-inner-note, .silk-section-body .silk-inner-note { margin: 0 0 12px; }
+.preset-categories { display: grid; gap: 8px; grid-template-columns: 1fr; }
+.preset-category {
+  border: 1px solid var(--line); background: var(--surface-2);
+  border-radius: 14px; overflow: hidden;
+}
+.preset-category.open { background: var(--surface); }
+.preset-cat-toggle {
+  width: 100%; display: flex; align-items: center; gap: 8px;
+  text-align: left; border: 0; background: transparent;
+  padding: 14px 16px; min-height: 56px;
+}
+.preset-cat-toggle:active { background: var(--accent-soft); }
+.preset-cat-toggle b { flex: 1; min-width: 0; font-size: 16px; font-weight: 900; overflow-wrap: anywhere; }
+.preset-cat-toggle .chev { flex: none; color: var(--muted); transition: transform .2s ease; }
+.preset-category.open .preset-cat-toggle .chev { transform: rotate(180deg); }
+.preset-cat-body {
+  border-top: 1px dashed var(--line); background: var(--surface-2);
+  padding: 10px 10px 10px 22px;
+}
+.preset-grid { display: grid; gap: 8px; grid-template-columns: 1fr; }
+.preset {
+  border: 1px solid var(--line); background: var(--surface);
+  border-radius: 12px; overflow: hidden;
+}
+.preset.open { border-color: var(--accent); }
+.preset.editing { border-color: var(--accent); background: var(--accent-soft); }
+.preset-toggle {
+  width: 100%; display: flex; align-items: center; gap: 8px;
+  text-align: left; border: 0; background: transparent;
+  padding: 12px 14px; min-height: 52px;
+}
+.preset-toggle:active { background: var(--accent-soft); }
+.preset-toggle b { flex: 1; min-width: 0; font-size: 15px; font-weight: 900; overflow-wrap: anywhere; }
+.preset-toggle .chev { flex: none; color: var(--muted); transition: transform .2s ease; }
+.preset.open .preset-toggle .chev { transform: rotate(180deg); }
+.preset-body { border-top: 1px dashed var(--line); padding: 12px 14px 14px; }
+.preset-desc { margin: 0; font-size: 13.5px; font-weight: 700; overflow-wrap: anywhere; }
+.preset-guide { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+.preset-ph {
+  display: inline-block; vertical-align: 1px; margin-right: 6px;
+  font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 700;
+  background: var(--teal-soft); color: var(--teal); border-radius: 999px; padding: 2px 8px;
+}
+.preset-guide-panel {
+  margin-top: 14px; background: var(--teal-soft); border-radius: 12px;
+  padding: 12px 14px; font-size: 13.5px;
+}
+.preset-guide-panel b { font-size: 14.5px; }
+.preset-guide-panel p { margin: 5px 0 0; color: var(--muted); line-height: 1.6; }
+.manual-row {
+  display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 6px 16px;
+  padding: 12px 0; border-top: 1px dashed var(--line);
+}
+.manual-row:first-of-type { border-top: 0; padding-top: 2px; }
+.manual-row h3 { margin: 0; font-size: 14px; font-weight: 900; }
+.manual-row ul, .manual-row ol { margin: 0; padding-left: 1.25em; font-size: 13.5px; }
+.manual-row li { margin: 2px 0; }
+.manual-row li::marker { color: var(--accent); font-weight: 900; }
+@media (max-width: 560px) {
+  .manual-row { grid-template-columns: minmax(0, 1fr); }
+}
+.preset .editing-tag {
+  display: inline-block; margin-left: 8px; vertical-align: 1px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 11px; font-weight: 900; border-radius: 999px; padding: 1px 8px;
+}
+.preset-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.preset-actions button {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 10px;
+  padding: 9px 14px; font-size: 13.5px; font-weight: 700; color: var(--muted); min-height: 44px;
+}
+.preset-actions .preset-apply {
+  flex: 1 1 120px; background: var(--accent); border-color: var(--accent);
+  color: var(--accent-ink); font-weight: 900; font-size: 14.5px;
+}
+.preset-actions button.danger { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.preset-save { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 14px; }
+.preset-editing {
+  margin: 0 0 10px; background: var(--accent-soft); border-radius: 10px;
+  padding: 10px 12px; font-size: 13.5px; font-weight: 700;
+}
+.preset-save-row { display: flex; gap: 8px; flex-wrap: wrap; }
+#presetName {
+  flex: 1 1 180px; min-width: 0; min-height: 48px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2);
+  padding: 8px 12px; font-size: 16px; font-weight: 700;
+}
+#presetName:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+#presetSave {
+  border: 0; border-radius: 12px; background: var(--ink); color: var(--bg);
+  font-weight: 900; padding: 10px 16px; min-height: 48px;
+}
+@media (prefers-color-scheme: dark) { #presetSave { color: #101216; } }
+#presetCancel {
+  border: 1px solid var(--line); background: transparent; color: var(--muted);
+  border-radius: 12px; padding: 10px 14px; font-weight: 700; min-height: 48px;
+}
+.preset-note { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+.preset-io { margin-top: 10px; }
+.preset-io summary { cursor: pointer; font-weight: 900; font-size: 13.5px; padding: 8px 2px; min-height: 40px; }
+#presetIo {
+  width: 100%; min-height: 76px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface-2); padding: 10px 12px; resize: vertical;
+  font-family: "IBM Plex Mono", monospace; font-size: 12px;
+}
+.preset-io-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.preset-io-row button {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 10px;
+  padding: 9px 14px; font-weight: 700; font-size: 13.5px; min-height: 44px;
+}
+
+.ing { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; background: var(--surface); }
+.ing-top { display: flex; align-items: flex-start; gap: 10px; }
+.dot { width: 12px; height: 12px; border-radius: 4px; margin-top: 8px; flex: none; }
+.ing-name-wrap { flex: 1; min-width: 0; }
+.ing-name-row { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.ing-name {
+  border: 0; border-bottom: 1.5px dashed var(--line); background: transparent;
+  font-size: 17px; font-weight: 900; padding: 2px 2px 3px; border-radius: 6px 6px 0 0;
+  flex: 1; min-width: 0; min-height: 36px;
+}
+.ing-name:focus { outline: none; border-bottom: 1.5px solid var(--accent); background: var(--accent-soft); }
+.ing-name::placeholder { color: var(--muted); font-weight: 700; }
+.ing-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+.tag {
+  font-size: 11px; font-weight: 900; border-radius: 999px; padding: 2px 8px;
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--muted);
+}
+.tag.ph { font-family: "IBM Plex Mono", monospace; background: var(--teal-soft); border-color: transparent; color: var(--teal); }
+.ing-note { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.ing-g { text-align: right; flex: none; }
+.ing-g .g { font-family: "IBM Plex Mono", monospace; font-size: 28px; font-weight: 700; line-height: 1.15; }
+.ing-g .g small { font-size: 14px; color: var(--muted); font-weight: 600; }
+.ing-g .cum { font-size: 12px; color: var(--muted); font-family: "IBM Plex Mono", monospace; }
+.del {
+  border: 0; background: transparent; color: var(--muted); font-size: 20px; line-height: 1;
+  width: 38px; height: 38px; border-radius: 10px; flex: none;
+}
+.del:active { background: var(--accent-soft); color: var(--accent); }
+.pct-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.pct-row .lbl { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-right: 2px; white-space: nowrap; }
+.pct-box {
+  flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 3px;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px; min-width: 0;
+}
+.pct-box input {
+  border: 0; background: transparent; text-align: right; width: 3.4em; max-width: 100%;
+  font-family: "IBM Plex Mono", monospace; font-size: 24px; font-weight: 700; padding: 0; line-height: 1.3;
+}
+.pct-box input:focus { outline: none; }
+.pct-box .unit { font-weight: 900; color: var(--muted); }
+.empty { color: var(--muted); font-size: 14px; padding: 8px 2px 2px; }
+
+/* 薬剤を選ぶ：プルダウン＋チェックで複数選択 */
+.drug-dropdown-btn {
+  width: 100%; display: flex; align-items: center; gap: 10px;
+  min-height: 52px; border: 1.5px dashed var(--accent); border-radius: 14px;
+  background: var(--accent-soft); color: var(--ink);
+  font-size: 16px; font-weight: 900; padding: 10px 12px 10px 14px;
+  text-align: left; letter-spacing: -0.01em;
+}
+.drug-dropdown-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.drug-dropdown-btn:active { transform: scale(.99); }
+.drug-dropdown-btn .drug-dropdown-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.drug-dropdown-btn .drug-count-badge {
+  flex: none; font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 700;
+  background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 3px 9px;
+}
+.drug-dropdown-btn .drug-count-badge:empty { display: none; }
+.drug-dropdown-btn .chev { flex: none; color: var(--accent); transition: transform .2s ease; }
+.drug-dropdown-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.drug-dropdown-panel {
+  margin-top: 10px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface); padding: 4px 12px 12px;
+}
+.drug-dropdown-panel[hidden] { display: none; }
+.drug-check-list { display: grid; gap: 6px; margin: 0 0 10px; }
+.drug-check-row {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 9px 10px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+  font-size: 15px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.drug-check-row.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.drug-check-row input[type="checkbox"] {
+  width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--accent); cursor: pointer;
+}
+.drug-check-row .cdot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.drug-check-row .drug-check-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.drug-check-row .meta {
+  font-size: 11.5px; font-weight: 700; color: var(--muted);
+  font-family: "IBM Plex Mono", monospace; flex: none;
+}
+.drug-check-row.on .meta { color: var(--accent); }
+details.group .drug-check-list { margin: 0 0 14px; }
+.palette-label { font-size: 13px; font-weight: 900; margin: 16px 0 2px; }
+.palette-label span { color: var(--muted); font-weight: 700; font-size: 12px; margin-left: 6px; }
+details.group { border-top: 1px solid var(--line); margin-top: 6px; }
+details.group summary {
+  list-style: none; cursor: pointer; padding: 13px 2px; min-height: 48px;
+  display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 15px;
+  -webkit-tap-highlight-color: transparent;
+}
+details.group summary::-webkit-details-marker { display: none; }
+details.group summary .count {
+  font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 700; color: var(--muted);
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px;
+}
+details.group summary .in-count { font-size: 12px; font-weight: 900; color: var(--accent); }
+details.group summary .chev { margin-left: auto; color: var(--muted); transition: transform .2s ease; flex: none; }
+details.group[open] summary .chev { transform: rotate(180deg); }
+details.group .chips { margin: 0 0 14px; }
+.no-hit { color: var(--muted); font-size: 14px; padding: 14px 2px 4px; }
+
+.result { position: sticky; top: 16px; }
+@media (max-width: 899px) { .result { position: static; } }
+.total-big { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 2px; }
+.total-big .n { font-family: "IBM Plex Mono", monospace; font-size: 52px; font-weight: 700; line-height: 1.05; }
+.total-big .u { font-size: 20px; font-weight: 900; color: var(--muted); }
+.total-sub { color: var(--muted); font-size: 13.5px; margin-bottom: 14px; }
+.bar { display: flex; height: 18px; border-radius: 9px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); }
+.bar div { height: 100%; transition: width .25s ease; min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+.check { margin-top: 16px; background: var(--teal-soft); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; }
+.check b { font-family: "IBM Plex Mono", monospace; font-size: 16px; }
+.check p { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; }
+.weigh { margin-top: 18px; }
+.weigh h3 { margin: 0 0 8px; font-size: 14px; font-weight: 900; }
+.weigh ol { margin: 0; padding: 0; list-style: none; counter-reset: w; }
+.weigh li {
+  display: flex; align-items: baseline; gap: 10px; padding: 8px 0;
+  border-bottom: 1px dashed var(--line); font-size: 14.5px;
+}
+.weigh li:last-child { border-bottom: 0; }
+.weigh .no {
+  counter-increment: w; flex: none; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--surface-2); border: 1px solid var(--line);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 900; align-self: center;
+}
+.weigh .nm { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.weigh .nm small { color: var(--muted); font-weight: 700; font-size: 11.5px; margin-left: 5px; }
+.weigh .add { font-family: "IBM Plex Mono", monospace; color: var(--muted); font-size: 13.5px; white-space: nowrap; }
+.weigh .cum { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 17px; white-space: nowrap; min-width: 4.6em; text-align: right; }
+.weigh .hint { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+.copy-btn {
+  width: 100%; margin-top: 18px; border: 0; border-radius: 14px; padding: 15px;
+  background: var(--accent); color: var(--accent-ink); font-size: 16px; font-weight: 900; min-height: 54px;
+}
+.copy-btn:active { transform: scale(.99); }
+.reset-btn {
+  width: 100%; margin-top: 8px; border: 1px solid var(--line); border-radius: 14px; padding: 11px;
+  background: transparent; color: var(--muted); font-size: 13.5px; font-weight: 700; min-height: 46px;
+}
+
+.silk-result { margin-top: 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; font-size: 14px; }
+.silk-result .big { font-family: "IBM Plex Mono", monospace; font-size: 26px; font-weight: 700; }
+.silk-result p { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; }
+.apply-btn {
+  margin-top: 12px; border: 0; border-radius: 12px; padding: 12px 16px; min-height: 48px;
+  background: var(--ink); color: var(--bg); font-weight: 900; font-size: 14.5px; width: 100%;
+}
+@media (prefers-color-scheme: dark) { .apply-btn { color: #101216; } }
+.apply-btn:active { transform: scale(.99); }
+.silk-note { font-size: 12.5px; color: var(--muted); margin-top: 12px; }
+
+.bottombar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: none; align-items: center; gap: 14px;
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding: 10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+}
+@media (max-width: 899px) { .bottombar { display: flex; } }
+.bottombar .t { flex: 1; min-width: 0; }
+.bottombar .t small { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.bottombar .t .n { font-family: "IBM Plex Mono", monospace; font-size: 26px; font-weight: 700; line-height: 1.15; }
+.bottombar button {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-ink);
+  font-weight: 900; font-size: 15px; padding: 13px 20px; min-height: 50px; flex: none;
+  white-space: nowrap;
+}
+.toast {
+  position: fixed; left: 50%; bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  transform: translate(-50%, 12px); z-index: 30; opacity: 0; pointer-events: none;
+  background: var(--ink); color: var(--bg); font-weight: 700; font-size: 14px;
+  padding: 11px 18px; border-radius: 999px; transition: opacity .2s ease, transform .2s ease;
+  max-width: calc(100vw - 32px); text-align: center;
+}
+@media (prefers-color-scheme: dark) { .toast { color: #101216; } }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* 狭い画面ではフッター中央のコピーと右下の設定が重ならないよう詰める */
+@media (max-width: 380px) {
+  .bottombar { padding-left: 10px; padding-right: 10px; gap: 8px; }
+  .bottombar button { padding: 12px 10px; font-size: 14px; }
+  .page-topbar .settings-btn { right: 10px; padding: 7px 10px; font-size: 12.5px; }
+  .settings-panel { right: 10px; width: calc(100vw - 20px); }
+}
+@media (max-width: 560px) {
+  .card { padding: 15px 14px; }
+  .amount-box input { font-size: 36px; width: 3.6em; }
+  .amount-row { gap: 8px; }
+  .pct-row { gap: 6px; }
+  .pct-row .lbl { display: none; }
+  .pct-box input { font-size: 21px; width: 2.7em; }
+  .ing { padding: 11px 12px; }
+  .ing-g .g { font-size: 24px; }
+  .total-big .n { font-size: 44px; }
+  .weigh .cum { min-width: 4em; font-size: 15.5px; }
+  .base-row { padding: 11px 12px; }
+  /* プルダウンは1行で収める：pHは選択肢の文字に含まれるので、
+     狭い画面では横のpHバッジを省いてプルダウン自体の幅を広げる */
+  .base-row-top .ph-badge { display: none; }
+  .base-select { font-size: 15px; padding: 8px 4px 8px 9px; }
+  #addBaseSelect { font-size: 15px; }
+  .base-row-top .del { width: 34px; }
+  .base-share-row { gap: 6px; }
+  .base-share-row .lbl { display: none; }
+  .share-box input { font-size: 21px; width: 2.6em; }
+  .base-g .g { font-size: 22px; }
+}
+/* フォントの大きさ調節（小／標準／大）：主要な数値と見出しに倍率をかける */
+:root { --font-scale: 1; }
+body { font-size: calc(16px * var(--font-scale)); }
+.card h2 { font-size: calc(15px * var(--font-scale)); }
+.amount-head h2 { font-size: calc(17px * var(--font-scale)); }
+.amount-box input { font-size: calc(44px * var(--font-scale)); }
+.amount-box .unit { font-size: calc(20px * var(--font-scale)); }
+.total-big .n { font-size: calc(52px * var(--font-scale)); }
+.ing-name { font-size: calc(17px * var(--font-scale)); }
+.ing-g .g { font-size: calc(28px * var(--font-scale)); }
+.base-g .g { font-size: calc(26px * var(--font-scale)); }
+.share-box input { font-size: calc(24px * var(--font-scale)); }
+.pct-box input { font-size: calc(24px * var(--font-scale)); }
+.preset-toggle b { font-size: calc(15px * var(--font-scale)); }
+.preset-cat-toggle b { font-size: calc(16px * var(--font-scale)); }
+.weigh .cum { font-size: calc(17px * var(--font-scale)); }
+.silk-result .big { font-size: calc(26px * var(--font-scale)); }
+.bottombar .t .n { font-size: calc(26px * var(--font-scale)); }
+.derived strong { font-size: calc(17px * var(--font-scale)); }
+@media (max-width: 560px) {
+  .amount-box input { font-size: calc(36px * var(--font-scale)); }
+  .total-big .n { font-size: calc(44px * var(--font-scale)); }
+  .ing-g .g { font-size: calc(24px * var(--font-scale)); }
+  .base-g .g { font-size: calc(22px * var(--font-scale)); }
+  .share-box input { font-size: calc(21px * var(--font-scale)); }
+  .pct-box input { font-size: calc(21px * var(--font-scale)); }
+  .weigh .cum { font-size: calc(15.5px * var(--font-scale)); }
+}
+/* タイトルと説明ボタンを同じ行に収める：狭い画面では見出し・番号・説明ボタンを小さくする */
+@media (max-width: 560px) {
+  .wrap { padding-left: 10px; padding-right: 10px; }
+  .card { padding: 14px 12px; }
+  .card h2 { font-size: calc(13.5px * var(--font-scale)); letter-spacing: -.01em; line-height: 1.35; }
+  .amount-head h2 { font-size: calc(15px * var(--font-scale)); }
+  .step-no { width: 20px; height: 20px; margin-right: 5px; font-size: 11px; }
+  .card-head, .amount-head { gap: 6px 8px; }
+  .card-head .fold-note > summary, .amount-head .fold-note > summary { font-size: 11px; padding: 4px 8px; min-height: 27px; gap: 3px; }
+}
+@media (max-width: 380px) {
+  .card h2 { font-size: calc(12.5px * var(--font-scale)); }
+  .amount-head h2 { font-size: calc(14px * var(--font-scale)); }
+}
+/* タイトルごとの個別サイズ：横幅に余裕があるタイトルほど大きくし、行に収まる範囲で読みやすくする。
+   長いタイトルも従来より小さくはせず、短いタイトルとの見かけのバランスを揃える。設定の文字サイズ倍率（--font-scale）にも追従する。 */
+.card h2.t-s { font-size: calc(20px * var(--font-scale)); line-height: 1.3; }   /* 配合・合計（最短） */
+.card h2.t-ms { font-size: calc(19px * var(--font-scale)); line-height: 1.3; }  /* 薬剤を選ぶ（短め） */
+.card h2.t-mw { font-size: calc(19px * var(--font-scale)); line-height: 1.3; }  /* レクタス矯正マニュアル目安（横幅いっぱいのカード） */
+.card h2.t-m { font-size: calc(18px * var(--font-scale)); line-height: 1.3; }   /* プリセット（髪質・履歴別） */
+.card h2.t-l { font-size: calc(17.5px * var(--font-scale)); line-height: 1.3; } /* 基剤の種類と比率（複数選択可）（最長・番号付き） */
+.card h2.t-l2 { font-size: calc(17.5px * var(--font-scale)); line-height: 1.3; }/* マナ絹（MANAPLEX絹）の添加量（英字分だけ幅を取る） */
+.amount-head h2.t-hero { font-size: calc(20px * var(--font-scale)); line-height: 1.3; } /* ①基剤の合計量を入れる（横幅いっぱいのカード） */
+.amount-head h2.t-hero .step-no { width: 24px; height: 24px; font-size: 13px; margin-right: 7px; }
+.card h2.t-l .step-no { width: 23px; height: 23px; font-size: 12.5px; }
+/* 小見出しも、横に余裕のあるものは少し大きく */
+.weigh h3 { font-size: calc(16px * var(--font-scale)); }
+.manual-row h3 { font-size: calc(15px * var(--font-scale)); line-height: 1.45; }
+details.group summary { font-size: calc(16px * var(--font-scale)); }
+details.group summary.fs-lg { font-size: calc(17.5px * var(--font-scale)); } /* 還元剤・COLOR・OX・添加剤など短いグループ名 */
+details.group[data-group="基剤"] summary { font-size: calc(15px * var(--font-scale)); } /* 基剤（基剤ミックスに追加）は長いので従来どおり */
+/* プリセットのカテゴリー名・プリセット名：短いものだけ大きめ（JSが長さでクラスを付ける。長いものは従来サイズのまま） */
+.preset-cat-toggle b.b-md { font-size: calc(17px * var(--font-scale)); }
+.preset-cat-toggle b.b-lg { font-size: calc(18px * var(--font-scale)); }
+.preset-toggle b.b-md { font-size: calc(16px * var(--font-scale)); }
+.preset-toggle b.b-lg { font-size: calc(17px * var(--font-scale)); }
+/* 狭い画面：短いタイトルは大きさを保ち、長いタイトルだけ「説明」ボタンと1行に収まる上限にする（従来のスマホ表示よりは大きく） */
+@media (max-width: 560px) {
+  .card h2.t-s { font-size: calc(19px * var(--font-scale)); }
+  .card h2.t-ms { font-size: calc(18px * var(--font-scale)); }
+  .card h2.t-mw { font-size: calc(17px * var(--font-scale)); }
+  .card h2.t-m { font-size: calc(17px * var(--font-scale)); }
+  .card h2.t-l { font-size: calc(15px * var(--font-scale)); }
+  .card h2.t-l2 { font-size: calc(15.5px * var(--font-scale)); }
+  .amount-head h2.t-hero { font-size: calc(18px * var(--font-scale)); }
+  .amount-head h2.t-hero .step-no { width: 22px; height: 22px; font-size: 12px; margin-right: 6px; }
+  .card h2.t-l .step-no { width: 20px; height: 20px; font-size: 11px; margin-right: 5px; }
+}
+@media (max-width: 380px) {
+  .card h2.t-s { font-size: calc(18px * var(--font-scale)); }
+  .card h2.t-ms { font-size: calc(17px * var(--font-scale)); }
+  .card h2.t-mw { font-size: calc(16px * var(--font-scale)); }
+  .card h2.t-m { font-size: calc(16px * var(--font-scale)); }
+  .card h2.t-l { font-size: calc(14.5px * var(--font-scale)); }
+  .card h2.t-l2 { font-size: calc(15px * var(--font-scale)); }
+  .amount-head h2.t-hero { font-size: calc(17px * var(--font-scale)); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="view-switch" role="group" aria-label="配合とカラーの切り替え">
+    <button type="button" id="viewFormula" aria-pressed="true">配合</button>
+    <button type="button" id="viewColor" aria-pressed="false">カラー</button>
+  </div>
+  <div class="page-topbar">
+    <button type="button" class="settings-btn" id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.65 0-1.28.4-1.51 1Z"/></svg>設定</button>
+  </div>
+  <div class="settings-panel" id="settingsPanel" hidden>
+    <div class="settings-row">
+      <span class="ctl-label">グラム数の小数</span>
+      <div class="seg seg-compact" role="group" aria-label="表示の丸め">
+        <button type="button" id="round01" aria-pressed="false">0.1g</button>
+        <button type="button" id="round001" aria-pressed="true">0.01g</button>
+      </div>
+    </div>
+    <div class="settings-row">
+      <span class="ctl-label" id="fontSizeLabel">フォントの大きさ</span>
+      <div class="seg seg-compact" role="group" aria-labelledby="fontSizeLabel">
+        <button type="button" id="fontSmall" aria-pressed="false">小</button>
+        <button type="button" id="fontNormal" aria-pressed="true">標準</button>
+        <button type="button" id="fontLarge" aria-pressed="false">大</button>
+      </div>
+    </div>
+    <p class="settings-note">グラム数を小数第何位まで表示するかの切り替え（初期設定は0.01g）と、画面の文字の大きさの切り替えです。</p>
+  </div>
+  <section class="card amount-card" aria-label="基剤の合計量">
+    <div class="amount-head">
+      <h2 class="t-hero"><span class="step-no" aria-hidden="true">1</span>基剤の合計量を入れる</h2>
+      <details class="fold-note"><summary>説明</summary><p class="sub">まず基剤の合計量（g）を入れてから、下で基剤の種類と比率を選びます。添加剤の％は、この基剤合計量が基準です。</p></details>
+    </div>
+    <div class="amount-inner">
+      <div class="amount-main-row">
+        <div class="amount-field">
+          <div class="amount-row">
+            <div style="flex:1; min-width:0">
+              <div class="amount-box" id="amountBox">
+                <input id="amount" type="text" inputmode="decimal" value="0" aria-label="基剤合計量（g）" autocomplete="off" />
+                <span class="unit">g</span>
+              </div>
+              <div class="amount-label" id="amountLabel">基剤合計量</div>
+            </div>
+          </div>
+        </div>
+        <div class="amount-side">
+          <div class="ctl-group">
+            <div class="seg seg-compact" role="group" aria-label="基剤合計量か総量かの切り替え">
+              <button type="button" id="modeBase" aria-pressed="true">基剤</button>
+              <button type="button" id="modeTotal" aria-pressed="false">総量</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="derived" id="derived"></div>
+    </div>
+  </section>
+
+  <section class="card preset-card" id="presetSection" aria-label="プリセット" style="margin-bottom:16px">
+    <h2 class="t-m preset-section-heading"><button type="button" class="preset-section-toggle" id="presetSectionToggle" aria-expanded="false" aria-controls="presetSectionBody" aria-label="プリセット（髪質・履歴別）を開く"><span class="preset-section-title" id="presetSectionTitle">プリセット（髪質・履歴別）</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+    <div class="preset-section-body" id="presetSectionBody" hidden>
+    <details class="fold-note preset-inner-note"><summary>説明</summary><p class="sub" id="presetInnerNoteText">カテゴリー名をタップするとプリセット名が並び、プリセット名をタップすると内容が開きます。開いた中の「この配合を適用」で適用します（基剤合計量はそのまま）。レクタス矯正マニュアルの目安を髪質・履歴別に入れてあります。開くとpH目安と調整範囲・注意点が見られます。「編集」で読み込んで名前・基剤・比率・添加剤の％を書き換えたり、現在の配合を新しいプリセットとして保存したりできます。添加剤の％は基剤合計比、sHの％表記（6.5.sH10%など）は主基剤に対する割合を比率に換算しています。</p></details>
+    <div id="presets"></div>
+    <div class="preset-guide-panel" id="presetGuide" hidden></div>
+    <div class="preset-save">
+      <p class="preset-editing" id="presetEditing" hidden></p>
+      <div class="preset-save-row">
+        <input id="presetName" type="text" placeholder="プリセット名（例：マイ配合）" aria-label="プリセット名" autocomplete="off" />
+        <button type="button" id="presetSave">現在の配合を保存</button>
+        <button type="button" id="presetCancel" hidden>編集をやめる</button>
+      </div>
+      <details class="fold-note note-fold"><summary>保存についての補足</summary><p class="preset-note">保存したプリセットは、この画面を開いている間だけ残ります。閉じた後も使うものは、下の「書き出し」でコピーして保管してください。</p></details>
+      <details class="preset-io">
+        <summary>プリセットの書き出し／読み込み</summary>
+        <textarea id="presetIo" autocomplete="off" placeholder="「書き出してコピー」を押すと、ここにプリセットのテキストが表示されます。保管したテキストをここに貼って「読み込む」を押すと戻せます。" aria-label="プリセットの書き出し・読み込みテキスト"></textarea>
+        <div class="preset-io-row">
+          <button type="button" id="presetExport">書き出してコピー</button>
+          <button type="button" id="presetImport">読み込む</button>
+        </div>
+      </details>
+    </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card" id="baseSection" aria-label="基剤">
+        <div class="card-head"><h2 class="t-l"><span class="step-no" aria-hidden="true">2</span>基剤の種類と比率（複数選択可）</h2>
+        <details class="fold-note"><summary>説明</summary><p class="sub">上の基剤合計量を、選んだ基剤で分け合います。「基剤を追加」を開いて使いたい基剤にチェックを入れると、一気に複数選べます。チェックを外すと基剤ミックスから外れます。比率（レクタスAC6.5：レクタス4.5 ＝ 2：1 など）か％（レクタスSH 10% など）で基剤同士を混ぜられます。下の「基剤MIXのプリセット」は、タップで適用でき、鉛筆ボタンから名前・基剤・比率／％を変更したり、追加・削除したりできます。</p></details></div>
+        <button type="button" class="drug-dropdown-btn" id="baseDropdownBtn" aria-expanded="false" aria-controls="baseDropdownPanel">
+          <span class="drug-dropdown-label" id="baseDropdownLabel">＋ 基剤を追加</span>
+          <span class="drug-count-badge" id="baseDropdownCount"></span>
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="drug-dropdown-panel" id="baseDropdownPanel" hidden>
+          <div id="basePalette"></div>
+        </div>
+        <div class="base-unit-row">
+          <span class="lbl">混ぜ方の指定</span>
+          <div class="seg" role="group" aria-label="基剤の混ぜ方の指定">
+            <button type="button" id="baseUnitRatio" aria-pressed="true">比率</button>
+            <button type="button" id="baseUnitPct" aria-pressed="false">％</button>
+          </div>
+        </div>
+        <div id="baseList"></div>
+        <div class="mix-presets">
+          <span class="lbl">基剤MIXのプリセット</span>
+          <div id="mixPresetList"></div>
+        </div>
+        <div class="base-mix-summary" id="baseMixSummary"></div>
+      </section>
+
+      <section class="card" aria-label="薬剤を選ぶ">
+        <div class="card-head"><h2 class="t-ms">薬剤を選ぶ</h2>
+        <details class="fold-note"><summary>説明</summary><p class="sub">プルダウンを開いて、使いたい薬剤にチェックを入れてください。複数選択できます。チェックを外すと配合から外れます。基剤にチェックを入れると、上の基剤ミックスに追加されます。</p></details></div>
+        <button type="button" class="drug-dropdown-btn" id="drugDropdownBtn" aria-expanded="false" aria-controls="drugDropdownPanel">
+          <span class="drug-dropdown-label" id="drugDropdownLabel">薬剤を選ぶ</span>
+          <span class="drug-count-badge" id="drugDropdownCount"></span>
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="drug-dropdown-panel" id="drugDropdownPanel" hidden>
+          <div id="palette"></div>
+        </div>
+        <div class="chips" style="margin-top:16px">
+          <button type="button" class="chip" data-custom="1">＋ その他（名前を入力）</button>
+        </div>
+      </section>
+
+      <section class="card silk-card" id="silkSection" aria-label="マナ絹の添加量">
+        <h2 class="t-l2 silk-section-heading"><button type="button" class="silk-section-toggle" id="silkSectionToggle" aria-expanded="false" aria-controls="silkSectionBody" aria-label="マナ絹（MANAPLEX絹）の添加量を開く"><span class="silk-section-title">マナ絹（MANAPLEX絹）の添加量</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div class="silk-section-body" id="silkSectionBody" hidden>
+        <details class="fold-note silk-inner-note"><summary>説明</summary><p class="sub">メーカー基準は「添加前の薬剤総重量」に対して。配合に合わせて、基剤合計比％へ換算します。</p></details>
+        <div class="chips" id="silkChips" style="margin-top:0"></div>
+        <div class="silk-result" id="silkResult"></div>
+        <button type="button" class="apply-btn" id="silkApply">この量で配合に入れる</button>
+        <details class="fold-note note-fold"><summary>ブリーチ・希釈の注意</summary><p class="silk-note">ブリーチへの添加は不可（水洗・バッファー処理後に希釈処理）。希釈処理は水道水で2〜4倍、作用1〜2分が目安。</p></details>
+        </div>
+      </section>
+
+      <section class="card" aria-label="配合">
+        <div class="card-head"><h2 class="t-s">配合</h2>
+        <details class="fold-note"><summary>説明</summary><p class="sub">％はすべて、混ぜた基剤の合計量に対して。薬剤名は名前部分（鉛筆マーク）をタップすると書き換えられ、計量の順番やコピーにも反映されます。</p></details></div>
+        <div id="ingList"></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card result" aria-label="計算結果">
+        <h2 class="t-s">合計</h2>
+        <div class="total-big"><span class="n" id="totalN">–</span><span class="u">g</span></div>
+        <div class="total-sub" id="totalSub"></div>
+        <div class="bar" id="bar" aria-hidden="true"></div>
+        <div class="legend" id="legend"></div>
+        <div class="check" id="ratioCheck" hidden></div>
+        <div class="weigh">
+          <h3>計量の順番（累計）</h3>
+          <ol id="weighList"></ol>
+          <details class="fold-note note-fold"><summary>計量のコツ</summary><p class="hint">カップをスケールに載せたまま、右の累計まで順に足していけばOK。</p></details>
+        </div>
+        <button type="button" class="copy-btn" id="copyBtn">配合をコピー（カルテ用）</button>
+        <button type="button" class="reset-btn" id="resetBtn">最初の配合に戻す</button>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:16px" aria-label="レクタス矯正マニュアル目安">
+    <div class="card-head"><h2 class="t-mw">レクタス矯正マニュアル目安</h2>
+    <details class="fold-note"><summary>説明</summary><p class="sub">前処理・ブースト・オーバーラップの手順目安。配合は上のプリセットから選べます。</p></details></div>
+    <div class="manual-row">
+      <h3>新生部矯正の前処理</h3>
+      <ul>
+        <li>プレシャンプー後、焼けそうな部分にのみ行う。希釈はMANAキャリアウォーターで。付けてから薬剤を作り、塗布へ</li>
+        <li>バージン毛〜カラー履歴なし：アブソルートシステイン10倍希釈 → MANAPLEX1 15倍希釈</li>
+        <li>カラー毛・ハイダメージ毛：アブソルートシステイン10倍希釈 → MANAPLEX2 10倍希釈 → 流さず重ねてMANAPLEX1 15倍希釈</li>
+        <li>アルカリ履歴がなければ、MANAPLEX2の希釈処理はしない（減力を感じやすくなる）</li>
+        <li>前処理したからといって、薬剤パワーを強めるのはNG</li>
+      </ul>
+    </div>
+    <div class="manual-row">
+      <h3>ブースト（膨潤具合で3段階）</h3>
+      <ol>
+        <li>レクタス4.5＋システアミン5〜10%</li>
+        <li>レクタス4.5＋6.5（1：1）＋システアミン5〜10%</li>
+        <li>レクタス6.5単品＋システアミン5〜10%</li>
+      </ol>
+      <ul>
+        <li>低pH膨潤矯正では、膨潤していたら同率pHの残りの薬にC50を10%添加して被せる。硬さがあるなら適正pHで追い、わからなければ0.5pH上げてC50添加で被せる</li>
+        <li>ブリーチ毛は基本「グレイ細毛・ブリーチ毛」の配合からスタート。弾力があれば4.5＋6.5も選択肢。GMPは5%前後が安牌で、細毛・ハイダメージ毛にGMP10%は攻めすぎ</li>
+      </ul>
+    </div>
+    <div class="manual-row">
+      <h3>既矯正毛オーバーラップ・共通</h3>
+      <ul>
+        <li>いきなりメインを載せない。先に弱い薬をディバイイングに塗って馴染ませてからオーバーラップする（境目までメイン塗布 → ディバイイングに弱い薬 → 様子見・反応チェック → メインをオーバーラップ → 放置・アイロン）</li>
+        <li>ヨレ・バックウェーブなし：ディバイイングから微還元、またはトリートメントを先に塗る。ヨレあり：カラー毛はボクノジェル、バージン毛は6.5単品をディバイイングに先塗りし、様子を見てメインをオーバーラップ</li>
+        <li>塗り終わり30分は必ず置く（GMPの加水分解）。ブースト判断は塗り始め25〜30分、膨潤具合で</li>
+        <li>C50：T50は合計に対して2：1が黄金比（例：合計15%ならC50 10%・T50 5%）</li>
+        <li>sHの上限は、カラー毛でMAX15%、バージン毛でMAX100%（1：1）。月1カラーの細毛〜普通毛はsH無し〜5%で基本的に伸びる</li>
+        <li>ハイダメージ表の％はマニュアルでは「総量に対して」の表記。この画面では基剤合計比で表示しているので、数値をそのまま使うと添加剤は総量比よりやや少なめになります</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="bottombar">
+  <div class="t"><small>合計</small><span class="n" id="bottomTotal">–</span></div>
+  <button type="button" id="copyBtn2">配合をコピー</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* 元の配合メーカー（Base44版）から書き出した薬剤データ：name / group / color / ph / usage（使用回数）/ sort */
+var DRUGS = [{"name": "PAST", "group": "基剤", "color": "#6366f1", "ph": "", "usage": 0, "sort": 71}, {"name": "マナ絹", "group": "添加剤", "color": "#14b8a6", "ph": "", "usage": 0, "sort": 70}, {"name": "イージス", "group": "添加剤", "color": "#ec4899", "ph": "", "usage": 0, "sort": 69}, {"name": "マナピレン", "group": "添加剤", "color": "#8b5cf6", "ph": "", "usage": 18, "sort": 68}, {"name": "bokuno Dithio", "group": "添加剤", "color": "#ef4444", "ph": "4.5", "usage": 38, "sort": 67}, {"name": "bokunoS", "group": "還元剤", "color": "#f59e0b", "ph": "", "usage": 5, "sort": 66}, {"name": "リンゴ酸", "group": "添加剤", "color": "#10b981", "ph": "", "usage": 4, "sort": 51}, {"name": "ANI TR", "group": "トリートメント", "color": "#94a3b8", "ph": "", "usage": 1, "sort": 65}, {"name": "MANA TR", "group": "トリートメント", "color": "#94a3b8", "ph": "", "usage": 32, "sort": 64}, {"name": "アセチルグルコサミン", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 12, "sort": 50}, {"name": "ネント", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 8, "sort": 45}, {"name": "コラーゲン", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 5, "sort": 53}, {"name": "MANA2", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 6, "sort": 47}, {"name": "MANA1", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 6, "sort": 46}, {"name": "炭酸プロピレン", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 6, "sort": 48}, {"name": "PEG", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 4, "sort": 52}, {"name": "フレームワーク", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 3, "sort": 63}, {"name": "エリスリトール", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 62}, {"name": "Fix", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 61}, {"name": "AA（アマエビ酸）", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 60}, {"name": "A3（アマエビ3）", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 59}, {"name": "A（アマエビ）", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 58}, {"name": "アルギニン", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 4, "sort": 49}, {"name": "HAMA N.2", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 57}, {"name": "HAMA N.1", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 1, "sort": 56}, {"name": "HAMA CORE1", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 55}, {"name": "HAMA CORE2", "group": "添加剤", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 54}, {"name": "1.5%", "group": "OX", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 44}, {"name": "3%", "group": "OX", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 43}, {"name": "4.5%", "group": "OX", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 42}, {"name": "6%", "group": "OX", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 41}, {"name": "ピンク", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 40}, {"name": "イエロー", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 39}, {"name": "4NB", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 38}, {"name": "5NB", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 37}, {"name": "6NB", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 36}, {"name": "7NB", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 35}, {"name": "8NB", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 34}, {"name": "レッド", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 33}, {"name": "グリーン", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 32}, {"name": "ディープブルー", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 31}, {"name": "シルバー", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 30}, {"name": "バイオレット", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 29}, {"name": "グレーベージュ", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 28}, {"name": "パールグレー", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 27}, {"name": "2GB", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 19}, {"name": "クリア", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 26}, {"name": "12パールグレー", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 25}, {"name": "12ディープブルー", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 24}, {"name": "12グリーン", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 23}, {"name": "12グレーベージュ", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 22}, {"name": "12シルバー", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 21}, {"name": "12バイオレット", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 20}, {"name": "14N", "group": "COLOR", "color": "#94a3b8", "ph": "", "usage": 0, "sort": 18}, {"name": "アブシス", "group": "還元剤", "color": "#94a3b8", "ph": "4.9", "usage": 6, "sort": 17}, {"name": "クロスライン", "group": "還元剤", "color": "#94a3b8", "ph": "6", "usage": 1, "sort": 16}, {"name": "GMP", "group": "還元剤", "color": "#94a3b8", "ph": "", "usage": 40, "sort": 15}, {"name": "T50", "group": "還元剤", "color": "#94a3b8", "ph": "6.5", "usage": 44, "sort": 14}, {"name": "C50", "group": "還元剤", "color": "#94a3b8", "ph": "6.5", "usage": 65, "sort": 13}, {"name": "ユノクライン", "group": "還元剤", "color": "#94a3b8", "ph": "", "usage": 1, "sort": 12}, {"name": "ユノ", "group": "還元剤", "color": "#94a3b8", "ph": "6.5", "usage": 2, "sort": 11}, {"name": "インクライン", "group": "還元剤", "color": "#94a3b8", "ph": "4.5", "usage": 0, "sort": 10}, {"name": "K.Fix", "group": "還元剤", "color": "#94a3b8", "ph": "7", "usage": 0, "sort": 9}, {"name": "レクタスSH", "group": "基剤", "color": "#94a3b8", "ph": "9.3", "usage": 10, "sort": 8}, {"name": "レクタス4.5", "group": "基剤", "color": "#94a3b8", "ph": "4.5", "usage": 20, "sort": 7}, {"name": "レクタスAC6.5", "group": "基剤", "color": "#94a3b8", "ph": "6.5", "usage": 40, "sort": 6}, {"name": "リトーノSH", "group": "基剤", "color": "#94a3b8", "ph": "9.3", "usage": 1, "sort": 5}, {"name": "リトーノH", "group": "基剤", "color": "#94a3b8", "ph": "9.1", "usage": 0, "sort": 4}, {"name": "METEO 5.0UR", "group": "基剤", "color": "#94a3b8", "ph": "5", "usage": 2, "sort": 3}, {"name": "METEO 4.5", "group": "基剤", "color": "#94a3b8", "ph": "4.5", "usage": 0, "sort": 2}, {"name": "METEO 7.0", "group": "基剤", "color": "#94a3b8", "ph": "7", "usage": 0, "sort": 1}, {"name": "METEO 10.5", "group": "基剤", "color": "#94a3b8", "ph": "10.5", "usage": 2, "sort": 0}];
+var GROUP_ORDER = ["基剤", "還元剤", "添加剤", "トリートメント", "COLOR", "OX"];
+var COLORS = ["#e4571d","#0e7c7b","#7c5cd6","#c9930a","#2e7fc2","#c94f7c","#5a8f3e","#8a6d3b","#4a6b8a","#b3541e"];
+var PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
+var CHEV = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+var NOTES = {
+  "C50": "システアミンHCl 50%・還元剤",
+  "T50": "チオグリコール酸アンモニウム 50%・還元剤",
+  "bokunoS": "S5（ぼくのジェル）と同一商材・緩衝剤",
+  "bokuno Dithio": "ジチオクリームジェル・還元値なし",
+  "GMP": "GMT＋炭酸プロピレン。加水分解に30分、酸化エラーに注意",
+  "リンゴ酸": "超ハイダメージでは総量比1〜2%が目安",
+  "マナ絹": "下の「マナ絹の添加量」で換算できます"
+};
+var DEFAULT_PCT = { "C50": 13.3, "T50": 6.7, "bokunoS": 10, "bokuno Dithio": 5, "GMP": 5, "リンゴ酸": 1.5, "マナ絹": 3, "MANA1": 1 };
+/* プリセット。bases は [薬剤名, 比率の部数] の配列（null は基剤を変えない）。
+   マニュアルの「6.5.sH10%」のような表記は主基剤に対する割合なので、
+   比率 100：10 として入れてある。添加剤の％は基剤合計比。
+   ph はpH目安、guide は調整範囲・注意点。 */
+var PRESET_CATS = ["ハイダメージ・ブリーチ毛", "低pH膨潤矯正・カラー毛",
+  "バージン毛 基本設定", "繊細部（補足マニュアル）",
+  "グレイ・カラー高頻度 顔周り／ヘムライン", "保存したプリセット"];
+/* カラーモード専用プリセットのカテゴリー。配合モードのプリセット（PRESETS）は
+   すべて配合モード用で、カラーモードの一覧には出さない。カラー専用の一覧は
+   空から始まり、カラーモードで保存したプリセットだけが入る。 */
+var COLOR_PRESET_CATS = ["保存したプリセット"];
+var PRESETS = [
+  { label: "普通毛〜硬毛（高頻度カラー・白髪染め対応）", cat: "ハイダメージ・ブリーチ毛", ph: "pH 4.5〜5.1",
+    guide: "マニュアル配合例どおり：4.5＋6.5（6.5は4.5の10%）、GMP 5%・C50 10%・T50 5%。調整範囲は6.5比率10〜30%（4.5比）、GMP 5〜10%、C50 7〜10%、T50 3〜5%。pHは4.5〜5.1でコントロール。膨潤が足りなければブースト3段階で段階的に上げる。",
+    bases: [["レクタス4.5", 100], ["レクタスAC6.5", 10]],
+    items: [["GMP",5],["C50",10],["T50",5]] },
+  { label: "グレイ細毛・ブリーチ毛", cat: "ハイダメージ・ブリーチ毛", ph: "",
+    guide: "ブリーチ毛は基本ここからスタート。マニュアル配合例どおり：4.5＋ボクノS5 10%、GMP 2%・C50 5%、T50は入れない。調整範囲はボクノS5 10〜20%、GMP 2〜5%、C50 5〜10%。弾力があれば4.5＋6.5も選択肢。GMPは5%前後が安牌で、細毛・ハイダメージ毛にGMP 10%は攻めすぎ。",
+    bases: [["レクタス4.5", 1]],
+    items: [["bokunoS",10],["GMP",2],["C50",5]] },
+  { label: "超ハイダメージ・ギリギリ履歴", cat: "ハイダメージ・ブリーチ毛", ph: "",
+    guide: "濡らした髪を指に巻きつけても戻らない、弾力がほぼない毛向け。本当にギリギリの領域で、無理に施術せず断るのもプロの技術。4.5＋ボクノS5 20%、C50 2〜5%（プリセットは3%）、GMPはなし〜1%（プリセットはなし）。リンゴ酸は総量比1〜2%が目安で、プリセットでは基剤合計比1.9%（総量比約1.5%）に換算してあります。",
+    bases: [["レクタス4.5", 1]],
+    items: [["bokunoS",20],["C50",3],["リンゴ酸",1.9]] },
+  { label: "ブースト LEVEL1 最弱【4.5＋システアミン】", cat: "ハイダメージ・ブリーチ毛", ph: "",
+    guide: "ブーストは膨潤具合で3段階。最初から強くせず、膨潤を見ながら段階的に上げる。LEVEL1はレクタス4.5＋システアミン（C50）5〜10%（プリセットは中央の7.5%）。まずはここから、やさしく反応を見る。",
+    bases: [["レクタス4.5", 1]],
+    items: [["C50",7.5]] },
+  { label: "ブースト LEVEL2 中間【4.5＋6.5 1：1＋システアミン】", cat: "ハイダメージ・ブリーチ毛", ph: "",
+    guide: "LEVEL2はレクタス4.5＋6.5（1：1）＋システアミン（C50）5〜10%（プリセットは中央の7.5%）。膨潤・反応が足りなければLEVEL1からこのステップへ。",
+    bases: [["レクタス4.5", 1], ["レクタスAC6.5", 1]],
+    items: [["C50",7.5]] },
+  { label: "ブースト LEVEL3 強め【6.5単品＋システアミン】", cat: "ハイダメージ・ブリーチ毛", ph: "",
+    guide: "LEVEL3はレクタス6.5単品＋システアミン（C50）5〜10%（プリセットは中央の7.5%）。さらに必要な場合のみ、慎重に使用する。",
+    bases: [["レクタスAC6.5", 1]],
+    items: [["C50",7.5]] },
+
+  { label: "カラー毛 基本【6.5】", cat: "低pH膨潤矯正・カラー毛", ph: "pH 6.0〜6.25",
+    guide: "低pH膨潤矯正のカラー毛基本設定。6.5基材に還元剤20%（C50 10%・T50 5%・GMP 5〜10%、プリセットはGMP 5%）。塗り終わり30分は必ず置く（GMP加水分解まで）。ブースト判断は塗り始め25〜30分で、膨潤具合を見る。",
+    bases: [["レクタスAC6.5", 1]],
+    items: [["C50",10],["T50",5],["GMP",5]] },
+  { label: "カラー毛【6.5＋sH5%】", cat: "低pH膨潤矯正・カラー毛", ph: "pH 6.25〜6.85",
+    guide: "6.5にsHを5%（6.5比）足した設定。還元剤は基本と同じ20%（C50 10%・T50 5%・GMP 5〜10%、プリセットはGMP 5%）。月1カラーの細毛〜普通毛はsH無し〜5%で基本的に伸びる。塗り終わり30分は必ず置く。",
+    bases: [["レクタスAC6.5", 100], ["レクタスSH", 5]],
+    items: [["C50",10],["T50",5],["GMP",5]] },
+  { label: "カラー毛【6.5＋sH10%】", cat: "低pH膨潤矯正・カラー毛", ph: "pH 7.0〜7.25",
+    guide: "6.5にsHを10%（6.5比）足した設定。還元剤は基本と同じ20%（C50 10%・T50 5%・GMP 5〜10%、プリセットはGMP 5%）。塗り終わり30分は必ず置く。",
+    bases: [["レクタスAC6.5", 100], ["レクタスSH", 10]],
+    items: [["C50",10],["T50",5],["GMP",5]] },
+  { label: "カラー毛【6.5＋sH15%・上限】", cat: "低pH膨潤矯正・カラー毛", ph: "pH 7.25〜7.5",
+    guide: "カラー毛でのsH上限MAX15%（硬毛・癖強・カラー向け）。還元剤は基本と同じ20%（C50 10%・T50 5%・GMP 5〜10%、プリセットはGMP 5%）。塗り終わり30分は必ず置く。",
+    bases: [["レクタスAC6.5", 100], ["レクタスSH", 15]],
+    items: [["C50",10],["T50",5],["GMP",5]] },
+  { label: "繊細なグレイ高頻度", cat: "低pH膨潤矯正・カラー毛", ph: "pH 5.5〜5.8",
+    guide: "6.5＋ボクノジェル10〜20%（プリセットは15%）、C50 10%・T50 5%・GMP 5〜10%（プリセットはGMP 5%）。繊細なグレイ高頻度毛向け。エイジング・軟化しやすい髪はボクノジェル10〜20%をベースに添加すると安定・質感アップに効果的。",
+    bases: [["レクタスAC6.5", 1]],
+    items: [["bokunoS",15],["C50",10],["T50",5],["GMP",5]] },
+
+  { label: "細毛・軟毛【6.5＋sH5%】", cat: "バージン毛 基本設定", ph: "pH 6.5〜7.0",
+    guide: "バージン毛基本設定（6.5基材に還元剤20%）。細毛・軟毛はsH 5〜10%（プリセットは5%）。還元剤はGMP 5〜10%・C50 5〜10%・T50 5〜10%の計20%枠で、プリセットはGMP 5%・C50 10%・T50 5%。GMPは通常5%、癖強で10%。月1カラーの方はsH無し〜5%で基本的に伸びる。",
+    bases: [["レクタスAC6.5", 100], ["レクタスSH", 5]],
+    items: [["GMP",5],["C50",10],["T50",5]] },
+  { label: "普通毛【6.5＋sH30%】", cat: "バージン毛 基本設定", ph: "pH 7.2〜7.5",
+    guide: "普通毛はsH 20〜50%（プリセットは30%）。還元剤はGMP 5〜10%・C50 5〜10%・T50 5〜10%の計20%枠で、プリセットはGMP 5%・C50 10%・T50 5%。GMPは通常5%、癖強で10%。塗り初め25〜30分で様子を見て、必要に応じてブーストで調整。",
+    bases: [["レクタスAC6.5", 100], ["レクタスSH", 30]],
+    items: [["GMP",5],["C50",10],["T50",5]] },
+  { label: "硬毛【6.5＋sH80%】", cat: "バージン毛 基本設定", ph: "pH 7.5〜8弱",
+    guide: "硬毛はsH 60〜100%（プリセットは80%、上限MAX100%＝1：1）。還元剤はGMP 5〜10%・C50 5〜10%・T50 5〜10%の計20%枠で、プリセットはGMP 5%・C50 10%・T50 5%。GMPは通常5%、癖強で10%。塗布後は30分経過まで必ず置く（GMP加水分解まで）。",
+    bases: [["レクタスAC6.5", 100], ["レクタスSH", 80]],
+    items: [["GMP",5],["C50",10],["T50",5]] },
+
+  { label: "繊細部（顔周り）【6.5】", cat: "繊細部（補足マニュアル）", ph: "",
+    guide: "補足マニュアルの繊細部。顔周りや繊細な部分はGMP 2%〜MAX5%、C50・T50の量も計10%に（マニュアル例：6.5にC50 7%・T50 3%・GMP 2%）。繊細な部分で膨潤しやすいならボクノジェル10〜20%（プリセットは10%）。C50・T50は合計に対して2対1が黄金比。",
+    bases: [["レクタスAC6.5", 1]],
+    items: [["bokunoS",10],["C50",7],["T50",3],["GMP",2]] },
+
+  { label: "顔周り／ヘムライン繊細毛【4.5】", cat: "グレイ・カラー高頻度 顔周り／ヘムライン", ph: "",
+    guide: "レクタス4.5に対してボクノS5 10〜20%（プリセットは15%）、GMPなしor2〜5%（プリセットは2%）、C50 2〜10%（プリセットは5%）。顔周り・ヘムラインの高頻度毛はすでにアルカリ膨潤が進んでいるため、これ以上の膨潤は不要。極細・乾燥したスネ毛のような髪にはGMPを入れない。アイロン前はしっかりブローして水分を抜く。「伸ばす」より先に「焼かない」。",
+    bases: [["レクタス4.5", 1]],
+    items: [["bokunoS",15],["GMP",2],["C50",5]] }
+];
+var SILK = [
+  { label: "ヘアカラー", pct: 3, note: "3%が上限。過剰添加は発色に影響する場合あり" },
+  { label: "矯正・パーマ 酸性（pH6未満）", pct: 10, note: "10%" },
+  { label: "矯正・パーマ 中性（pH6〜7.5）", pct: 4, note: "3〜5%（中央の4%で計算）" },
+  { label: "矯正・パーマ アルカリ（pH7.5〜8.5）", pct: 3, note: "3%" },
+  { label: "矯正・パーマ pH8.5以上", pct: 0.5, note: "1%未満（0.5%で計算）、または中間処理" },
+  { label: "トリートメント", pct: 10, note: "10%" },
+  { label: "ヘナ・香草カラー", pct: 10, note: "10%" },
+  { label: "塩基性カラー・マニキュア", pct: 1, note: "1%推奨" }
+];
+
+function drugByName(name) {
+  return DRUGS.filter(function (d) { return d.name === name; })[0] || null;
+}
+function drugsInGroup(group) {
+  return DRUGS.filter(function (d) { return d.group === group; })
+    .sort(function (a, b) { return b.sort - a.sort; });
+}
+
+var uid = 0;
+function mkIng(drug, pct) {
+  if (!drug) return { id: ++uid, key: null, name: "", pct: pct || 0, group: "", color: "", ph: "" };
+  return { id: ++uid, key: drug.name, name: drug.name, pct: pct || 0,
+           group: drug.group, color: drug.color, ph: drug.ph };
+}
+function initialItems() {
+  return [["C50",15],["T50",7],["bokunoS",20],["bokuno Dithio",5],["マナ絹",3],["MANA1",1]]
+    .map(function (p) { return mkIng(drugByName(p[0]), p[1]); });
+}
+/* 基剤ミックスの1成分。share は指定方法（比率の部数／基剤合計比％）での値で、
+   実際の割合は share ÷ share合計。添加剤の％は基剤合計量が基準。 */
+function mkBase(drug, share) {
+  if (!drug) return { id: ++uid, key: null, name: "", share: share || 1, color: "", ph: "" };
+  return { id: ++uid, key: drug.name, name: drug.name, share: share || 1,
+           color: drug.color, ph: drug.ph };
+}
+var BASE_COLORS = ["#64748b", "#0e7c7b", "#7c5cd6", "#c9930a", "#2e7fc2", "#c94f7c"];
+function baseColor(b, i) {
+  if (b.color && b.color.toLowerCase() !== "#94a3b8") return b.color;
+  return BASE_COLORS[i % BASE_COLORS.length];
+}
+var state = {
+  view: "formula",
+  mode: "base",
+  amount: 0,
+  bases: [],
+  baseUnit: "ratio",
+  items: [],
+  decimals: 2,
+  silkIdx: 2,
+  drugDropdownOpen: false,
+  baseDropdownOpen: false,
+  openGroups: {},
+  presets: [],
+  editingPresetId: null,
+  pendingDeleteId: null,
+  openPresetCats: {},
+  activePresetId: null,
+  expandedPresetId: null,
+  presetSectionOpen: false,
+  silkSectionOpen: false,
+  mixPresets: [],
+  editingMixId: null,
+  pendingMixDeleteId: null
+};
+/* プリセットは画面内だけで保持する（書き出し／読み込みで保管・復元できる）。
+   bases が null のプリセットは、適用時に基剤を変えない。 */
+state.presets = PRESETS.map(function (p) {
+  return {
+    id: ++uid, view: "formula", name: p.label, cat: p.cat || "保存したプリセット",
+    ph: p.ph || "", guide: p.guide || "", baseUnit: "ratio",
+    bases: p.bases ? p.bases.map(function (pair) {
+      return { key: pair[0], name: pair[0], share: pair[1] };
+    }) : null,
+    items: p.items.map(function (pair) { return { key: pair[0], name: pair[0], pct: pair[1] }; })
+  };
+});
+/* 基剤ミックスのプリセット（旧「よくある混ぜ方」の固定ボタン）。
+   add が true のものは「今の基剤に追加」：プリセットの基剤が基剤合計の
+   share％ を占め、残りを今の基剤で分け合う（旧「＋ レクタスSH 10%」の動き）。
+   add が false のものは基剤ミックスを丸ごと置き換える。 */
+state.mixPresets = [
+  { id: ++uid, name: "レクタスAC6.5：レクタス4.5 ＝ 2：1", baseUnit: "ratio", add: false,
+    bases: [
+      { key: "レクタスAC6.5", name: "レクタスAC6.5", share: 2 },
+      { key: "レクタス4.5", name: "レクタス4.5", share: 1 }
+    ] },
+  { id: ++uid, name: "＋ レクタスSH 10%", baseUnit: "pct", add: true,
+    bases: [
+      { key: "レクタスSH", name: "レクタスSH", share: 10 }
+    ] }
+];
+function findByKey(key) {
+  return state.items.filter(function (it) { return it.key === key; })[0];
+}
+function baseByKey(key) {
+  return state.bases.filter(function (b) { return b.key === key; })[0];
+}
+function dispName(name) {
+  var n = String(name || "").trim();
+  return n ? n : "（名前未入力）";
+}
+function segColor(color, i) {
+  if (color && color.toLowerCase() !== "#94a3b8") return color;
+  return COLORS[i % COLORS.length];
+}
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+  });
+}
+function fmt(n) {
+  var d = state.decimals;
+  var v = Math.round(n * Math.pow(10, d)) / Math.pow(10, d);
+  return v.toFixed(d);
+}
+function fmtPct(n) {
+  var v = Math.round(n * 10) / 10;
+  return (v % 1 === 0 ? String(v) : v.toFixed(1));
+}
+function parseNum(s) {
+  var v = parseFloat(String(s).replace(/[^0-9.]/g, ""));
+  return isNaN(v) ? 0 : v;
+}
+function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+function calc() {
+  var sumPct = state.items.reduce(function (a, it) { return a + it.pct; }, 0);
+  var base, total;
+  if (state.mode === "base") {
+    base = state.amount;
+    total = base * (1 + sumPct / 100);
+  } else {
+    total = state.amount;
+    base = total / (1 + sumPct / 100);
+  }
+  var rows = state.items.map(function (it, i) {
+    return { it: it, g: base * it.pct / 100, color: segColor(it.color, i) };
+  });
+  var shareSum = state.bases.reduce(function (a, b) { return a + b.share; }, 0);
+  var baseRows = state.bases.map(function (b, i) {
+    var frac = shareSum > 0 ? b.share / shareSum : 0;
+    return { b: b, frac: frac, g: base * frac, color: baseColor(b, i) };
+  });
+  return { base: base, total: total, sumPct: sumPct, rows: rows, baseRows: baseRows };
+}
+
+/* 薬剤名に含まれる数字とpHが同じ値なら、pH表記は重複するので省略する
+   （例：「レクタス4.5 pH4.5」→「レクタス4.5」、「レクタスAC6.5 pH6.5」→「レクタスAC6.5」。
+   「レクタスSH pH9.3」のように名前で分からないものはそのまま表示） */
+function phToShow(name, ph) {
+  if (!ph) return "";
+  var phVal = parseFloat(ph);
+  if (isNaN(phVal)) return ph;
+  var nums = String(name || "").replace(/[０-９．]/g, function (c) {
+    return c === "．" ? "." : String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+  }).match(/\d+(?:\.\d+)?/g) || [];
+  for (var i = 0; i < nums.length; i++) {
+    if (parseFloat(nums[i]) === phVal) return "";
+  }
+  return ph;
+}
+function chipHtml(d, on, extra) {
+  var meta = "";
+  if (extra === "usage" && d.usage > 0) meta = '<span class="meta">×' + d.usage + "</span>";
+  else if (phToShow(d.name, d.ph)) meta = '<span class="meta">pH ' + esc(d.ph) + "</span>";
+  return '<button type="button" class="chip' + (on ? " on" : "") + '" data-drug="' + esc(d.name) + '">' +
+    '<span class="cdot" style="background:' + esc(d.color || "#94a3b8") + '"></span>' +
+    esc(d.name) + meta + "</button>";
+}
+function fmtShare(n) {
+  var v = Math.round(n * 100) / 100;
+  return String(v);
+}
+/* プルダウンの選択肢は1行で収まるよう短く表記する
+   （例：「レクタスSH（pH 9.3）（配合中）」→「レクタスSH pH9.3・配合中」。
+   名前の数字とpHが重なる「レクタス4.5 pH4.5」はpHを省略して「レクタス4.5」） */
+function baseOptionLabel(d, taken) {
+  var ph = phToShow(d.name, d.ph);
+  return esc(d.name) + (ph ? " pH" + esc(ph) : "") + (taken ? "・配合中" : "");
+}
+/* 基剤プルダウンにはメテオ関係（METEO…）・PAST・リトーノSH・リトーノHを出さない。
+   残るのはレクタスSH・レクタス4.5・レクタスAC6.5と「その他（名前入力）」だけ。
+   「薬剤を選ぶ」やプリセット読み込みで既に選ばれている場合だけ、
+   その行の表示がずれないよう選択中のものは残す。 */
+function isExcludedFromBaseDropdown(d) {
+  return d.name === "PAST" || /^METEO(\s|$)/i.test(d.name) ||
+    d.name.indexOf("メテオ") !== -1 || d.name.indexOf("パスト") !== -1 ||
+    d.name === "リトーノSH" || d.name === "リトーノH";
+}
+function baseDropdownDrugs(currentKey) {
+  return drugsInGroup("基剤").filter(function (d) {
+    return !isExcludedFromBaseDropdown(d) || d.name === currentKey;
+  });
+}
+/* 選択中の文字がプルダウンの幅に収まらないときだけ、文字サイズを
+   少し下げて1行で全部見えるようにする（折り返し・切れ防止） */
+var measureCtx = document.createElement("canvas").getContext("2d");
+function fitSelectText(sel, maxSize) {
+  if (!sel || !measureCtx) return;
+  var opt = sel.options[sel.selectedIndex];
+  if (!opt || !sel.clientWidth) return;
+  var style = window.getComputedStyle(sel);
+  /* 右端の矢印（∨）ぶんを除いた表示可能幅 */
+  var avail = sel.clientWidth -
+    (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0) - 30;
+  if (avail <= 0) return;
+  measureCtx.font = style.fontWeight + " " + maxSize + "px " + style.fontFamily;
+  var w = measureCtx.measureText(opt.text).width;
+  var size = maxSize;
+  if (w > avail) size = Math.max(12, Math.floor(maxSize * avail / w * 10) / 10);
+  sel.style.fontSize = size + "px";
+}
+function fitAllSelects() {
+  var max = window.innerWidth <= 560 ? 15 : 16;
+  var sels = document.querySelectorAll(".base-select");
+  for (var i = 0; i < sels.length; i++) fitSelectText(sels[i], max);
+}
+window.addEventListener("resize", fitAllSelects);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAllSelects);
+function renderBaseRows() {
+  var unit = state.baseUnit === "ratio" ? "比" : "%";
+  var multi = state.bases.length > 1;
+  $("baseList").innerHTML = !state.bases.length
+    ? ""
+    : state.bases.map(function (b, i) {
+    var options = baseDropdownDrugs(b.key).map(function (d) {
+      var taken = d.name !== b.key && !!baseByKey(d.name);
+      return '<option value="' + esc(d.name) + '"' +
+        (d.name === b.key ? " selected" : "") + (taken ? " disabled" : "") + ">" +
+        baseOptionLabel(d, taken) + "</option>";
+    }).join("") +
+      '<option value="__custom"' + (!b.key ? " selected" : "") + ">その他（名前入力）</option>";
+    return '<div class="base-row" data-base-row="' + b.id + '">' +
+      '<div class="base-row-top">' +
+        '<span class="dot" style="background:' + baseColor(b, i) + ';margin-top:0"></span>' +
+        '<select class="base-select" data-base-select="' + b.id + '" aria-label="基剤を選ぶ（プルダウン）">' + options + "</select>" +
+        (phToShow(b.key || b.name, b.ph) ? '<span class="ph-badge">pH ' + esc(b.ph) + "</span>" : "") +
+        (multi
+          ? '<button type="button" class="del" data-base-del="' + b.id + '" aria-label="' + esc(dispName(b.name)) + 'を基剤ミックスから外す">×</button>'
+          : "") +
+      "</div>" +
+      (multi
+        ? '<div class="base-share-row">' +
+            '<span class="lbl">' + (state.baseUnit === "ratio" ? "比率" : "％") + "</span>" +
+            '<div class="share-box"><input type="text" inputmode="decimal" value="' + fmtShare(b.share) +
+              '" data-base-share="' + b.id + '" aria-label="' + esc(dispName(b.name)) + "の" +
+              (state.baseUnit === "ratio" ? "比率" : "％") + '" /><span class="unit">' + unit + "</span></div>" +
+            '<div class="base-g"><div class="g"><span data-base-g="' + b.id + '">–</span><small> g</small></div>' +
+            '<div class="share-pct">基剤比 <span data-base-pct="' + b.id + '">–</span>%</div></div>' +
+          "</div>"
+        : '<div class="base-share-row"><span class="lbl">単体で使用</span>' +
+            '<div class="base-g"><div class="g"><span data-base-g="' + b.id + '">–</span><small> g</small></div>' +
+            '<div class="share-pct">基剤比 <span data-base-pct="' + b.id + '">–</span>%</div></div></div>') +
+      '<div class="base-name-edit"><span class="lbl">表示名</span>' +
+        '<input class="base-name-input" type="text" value="' + esc(b.name) + '" placeholder="薬剤名を入力" title="タップして名前を編集" data-base-name="' + b.id + '" aria-label="基剤の表示名（タップして編集）" autocomplete="off" />' +
+        '<button type="button" class="edit-btn" data-base-edit-name="' + b.id + '" aria-label="' + esc(dispName(b.name)) + 'の名前を編集" title="名前を編集">' + PENCIL + "</button>" +
+      "</div>" +
+    "</div>";
+  }).join("");
+  $("baseUnitRatio").setAttribute("aria-pressed", String(state.baseUnit === "ratio"));
+  $("baseUnitPct").setAttribute("aria-pressed", String(state.baseUnit === "pct"));
+  renderBasePalette();
+  renderPalette();
+  fitAllSelects();
+}
+/* 「基剤を追加」パネル：チェックボックスで一気に複数選択できる。
+   チェックした基剤は基剤ミックスへ追加し、外すと外れる（薬剤を選ぶと同じ操作感）。 */
+function baseCheckRowHtml(d) {
+  var on = !!baseByKey(d.name);
+  var meta = phToShow(d.name, d.ph) ? '<span class="meta">pH ' + esc(d.ph) + "</span>" : "";
+  return '<label class="drug-check-row' + (on ? " on" : "") + '">' +
+    '<input type="checkbox" data-base-check="' + esc(d.name) + '"' + (on ? " checked" : "") + ' aria-label="' + esc(d.name) + '" />' +
+    '<span class="cdot" style="background:' + esc(d.color || "#94a3b8") + '"></span>' +
+    '<span class="drug-check-name">' + esc(d.name) + "</span>" + meta + "</label>";
+}
+function syncBaseDropdown() {
+  var btn = $("baseDropdownBtn");
+  var panel = $("baseDropdownPanel");
+  if (!btn || !panel) return;
+  var open = !!state.baseDropdownOpen;
+  panel.hidden = !open;
+  btn.setAttribute("aria-expanded", String(open));
+  var badge = $("baseDropdownCount");
+  var label = $("baseDropdownLabel");
+  if (badge) badge.textContent = state.bases.length ? state.bases.length + "件選択中" : "";
+  if (label) label.textContent = open ? "基剤を追加（閉じる）" : "＋ 基剤を追加";
+}
+function renderBasePalette() {
+  syncBaseDropdown();
+  var box = $("basePalette");
+  if (!box) return;
+  var list = baseDropdownDrugs(null);
+  box.innerHTML = '<div class="drug-check-list">' + list.map(baseCheckRowHtml).join("") + "</div>" +
+    '<div class="base-custom-row"><button type="button" class="chip" data-base-custom="1">＋ その他（名前を入力）</button></div>';
+  syncBaseDropdown();
+}
+/* プリセットはモードごとに別管理：各プリセットが持つ view（"formula"／"color"）で分け、
+   表示・検索・保存・書き出し／読み込みは常に今のモード分だけを対象にする。 */
+function presetViewOf(p) {
+  return p && p.view === "color" ? "color" : "formula";
+}
+function presetsForView() {
+  return state.presets.filter(function (p) { return presetViewOf(p) === state.view; });
+}
+function presetById(id) {
+  return state.presets.filter(function (p) {
+    return p.id === id && presetViewOf(p) === state.view;
+  })[0] || null;
+}
+function presetDesc(p) {
+  var basePart;
+  if (!p.bases || !p.bases.length) basePart = "基剤はそのまま";
+  else if (p.bases.length === 1) basePart = dispName(p.bases[0].name);
+  else if (p.baseUnit === "pct") basePart = p.bases.map(function (b) {
+    return dispName(b.name) + " " + fmtShare(b.share) + "%";
+  }).join("＋");
+  else basePart = p.bases.map(function (b) { return dispName(b.name); }).join("＋") +
+    "（比率 " + p.bases.map(function (b) { return fmtShare(b.share); }).join("：") + "）";
+  var itemPart = p.items.length
+    ? p.items.map(function (it) { return dispName(it.name) + " " + fmtPct(it.pct) + "%"; }).join("・")
+    : "添加剤なし";
+  return basePart + "＋" + itemPart;
+}
+function snapshotPreset(id, name, source) {
+  /* 編集時は元のカテゴリ・pH目安・注意点を引き継ぐ。
+     新規保存時は、適用中のプリセットの目安だけ引き継ぐ。 */
+  var p = {
+    id: id, name: name, baseUnit: state.baseUnit,
+    view: source && source.view ? source.view : state.view,
+    cat: source && source.cat ? source.cat : "保存したプリセット",
+    ph: source ? (source.ph || "") : "",
+    guide: source ? (source.guide || "") : "",
+    bases: state.bases.map(function (b) { return { key: b.key, name: b.name, share: b.share }; }),
+    items: state.items.map(function (it) { return { key: it.key, name: it.name, pct: it.pct }; })
+  };
+  return p;
+}
+function applyPreset(p) {
+  if (p.bases) {
+    state.baseUnit = p.baseUnit === "pct" ? "pct" : "ratio";
+    state.bases = p.bases.map(function (b) {
+      var d = b.key ? drugByName(b.key) : null;
+      return { id: ++uid, key: b.key || null, name: b.name || "", share: b.share || 1,
+               color: d ? d.color : "", ph: d ? d.ph : "" };
+    });
+    renderBaseRows();
+  }
+  state.items = p.items.map(function (it) {
+    var d = it.key ? drugByName(it.key) : null;
+    return { id: ++uid, key: it.key || null, name: it.name || "", pct: it.pct || 0,
+             group: d ? d.group : "", color: d ? d.color : "", ph: d ? d.ph : "" };
+  });
+  state.activePresetId = p.id;
+  renderItems();
+  update();
+}
+/* タイトルの見かけの長さ（英数字は約0.55字分）から、行に収まる範囲で大きめのサイズクラスを選ぶ。
+   長いタイトルは従来サイズのまま、小さくはしない。 */
+function titleLenW(text) {
+  var w = 0;
+  for (var i = 0; i < text.length; i++) w += text.charCodeAt(i) < 128 ? 0.55 : 1;
+  return w;
+}
+function presetNameClass(name) {
+  var w = titleLenW(name);
+  return w <= 11 ? "b-lg" : (w <= 19 ? "b-md" : "");
+}
+function presetCatClass(name) {
+  var w = titleLenW(name);
+  return w <= 12 ? "b-lg" : (w <= 17 ? "b-md" : "");
+}
+function presetCardHtml(p) {
+  var editing = state.editingPresetId === p.id;
+  var confirming = state.pendingDeleteId === p.id;
+  var open = state.expandedPresetId === p.id;
+  var guide = "";
+  if (p.ph || p.guide) {
+    guide = '<span class="preset-guide">' +
+      (p.ph ? '<span class="preset-ph">' + esc(p.ph) + "</span>" : "") +
+      esc(p.guide || "") + "</span>";
+  }
+  var body = "";
+  if (open) {
+    body = '<div class="preset-body" id="preset-body-' + p.id + '">' +
+      '<p class="preset-desc">' + esc(presetDesc(p)) + "</p>" + guide +
+      '<div class="preset-actions">' +
+        '<button type="button" class="preset-apply" data-preset-apply="' + p.id +
+          '" aria-label="プリセット「' + esc(p.name) + '」を適用">この配合を適用</button>' +
+        '<button type="button" data-preset-edit="' + p.id + '" aria-label="プリセット「' + esc(p.name) + '」を編集">編集</button>' +
+        '<button type="button"' + (confirming ? ' class="danger"' : "") + ' data-preset-del="' + p.id +
+          '" aria-label="プリセット「' + esc(p.name) + '」を削除">' +
+          (confirming ? "本当に削除" : "削除") + "</button>" +
+      "</div></div>";
+  }
+  return '<div class="preset' + (open ? " open" : "") + (editing ? " editing" : "") + '">' +
+    '<button type="button" class="preset-toggle" data-preset-toggle="' + p.id +
+      '" aria-expanded="' + open + '" aria-controls="preset-body-' + p.id +
+      '" aria-label="プリセット「' + esc(p.name) + '」を' + (open ? "閉じる" : "開く") + '">' +
+      "<b class=\"" + presetNameClass(p.name) + "\">" + esc(p.name) + (editing ? '<span class="editing-tag">編集中</span>' : "") + "</b>" +
+      CHEV + "</button>" + body + "</div>";
+}
+/* プリセット・セクションの見出しはモードごとに切り替える */
+function presetSectionTitle() {
+  return state.view === "color" ? "カラー専用プリセット" : "プリセット（髪質・履歴別）";
+}
+/* プリセット・セクション全体の開閉状態をDOMへ反映する（初期状態は閉じる） */
+function syncPresetSection() {
+  var body = $("presetSectionBody");
+  var toggle = $("presetSectionToggle");
+  var section = $("presetSection");
+  if (!body || !toggle) return;
+  var open = !!state.presetSectionOpen;
+  body.hidden = !open;
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", presetSectionTitle() + "を" + (open ? "閉じる" : "開く"));
+  var titleEl = $("presetSectionTitle");
+  if (titleEl) titleEl.textContent = presetSectionTitle();
+  if (section) section.classList.toggle("open", open);
+}
+/* マナ絹・セクション全体の開閉状態をDOMへ反映する（初期状態は閉じる） */
+function syncSilkSection() {
+  var body = $("silkSectionBody");
+  var toggle = $("silkSectionToggle");
+  var section = $("silkSection");
+  if (!body || !toggle) return;
+  var open = !!state.silkSectionOpen;
+  body.hidden = !open;
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", "マナ絹（MANAPLEX絹）の添加量を" + (open ? "閉じる" : "開く"));
+  if (section) section.classList.toggle("open", open);
+}
+var presetNoteFormula = null;
+function renderPresets() {
+  syncPresetSection();
+  /* 表示は今のモードのプリセットだけ（配合用とカラー専用は混ざらない） */
+  var viewPresets = presetsForView();
+  var baseCats = state.view === "color" ? COLOR_PRESET_CATS : PRESET_CATS;
+  var cats = baseCats.filter(function (cat) {
+    return viewPresets.some(function (p) { return (p.cat || "保存したプリセット") === cat; });
+  });
+  viewPresets.forEach(function (p) {
+    var cat = p.cat || "保存したプリセット";
+    if (cats.indexOf(cat) === -1) cats.push(cat);
+  });
+  var noteEl = $("presetInnerNoteText");
+  if (noteEl) {
+    if (presetNoteFormula === null) presetNoteFormula = noteEl.textContent;
+    noteEl.textContent = state.view === "color"
+      ? "カテゴリー名をタップするとプリセット名が並び、プリセット名をタップすると内容が開きます。開いた中の「この配合を適用」で適用します（基剤合計量はそのまま）。ここにはカラーモードで保存したカラー専用のプリセットだけが表示されます（配合モードのプリセットとは別々です）。「編集」で読み込んで名前や薬剤の％を書き換えたり、現在の配合を新しいプリセットとして保存したりできます。％は基剤合計量が基準です。"
+      : presetNoteFormula;
+  }
+  var box = $("presets");
+  if (!viewPresets.length) {
+    box.innerHTML = state.view === "color"
+      ? '<p class="empty">カラー専用のプリセットはまだありません。下で現在の配合を保存できます。</p>'
+      : '<p class="empty">プリセットはまだありません。下で現在の配合を保存できます。</p>';
+  } else {
+    /* カテゴリーはタイトルだけの行で表示し、タップでプリセット名の一覧を開く。
+       プリセット名をさらにタップすると詳細（presetCardHtml の本文）が出る。 */
+    box.innerHTML = '<div class="preset-categories">' + cats.map(function (cat, ci) {
+      var open = !!state.openPresetCats[cat];
+      var body = "";
+      if (open) {
+        var list = viewPresets.filter(function (p) {
+          return (p.cat || "保存したプリセット") === cat;
+        });
+        body = '<div class="preset-cat-body" id="preset-cat-body-' + ci + '">' +
+          '<div class="preset-grid">' + list.map(presetCardHtml).join("") + "</div></div>";
+      }
+      return '<div class="preset-category' + (open ? " open" : "") + '">' +
+        '<button type="button" class="preset-cat-toggle" data-preset-cat-toggle="' + esc(cat) +
+          '" aria-expanded="' + open + '" aria-controls="preset-cat-body-' + ci +
+          '" aria-label="カテゴリー「' + esc(cat) + '」を' + (open ? "閉じる" : "開く") + '">' +
+          "<b class=\"" + presetCatClass(cat) + "\">" + esc(cat) + "</b>" + CHEV + "</button>" + body + "</div>";
+    }).join("") + "</div>";
+  }
+  var active = presetById(state.activePresetId);
+  var guidePanel = $("presetGuide");
+  guidePanel.hidden = !(active && (active.ph || active.guide));
+  if (active && (active.ph || active.guide)) {
+    guidePanel.innerHTML = "<b>目安（" + esc(active.name) + "）</b>" +
+      (active.ph ? ' <span class="preset-ph">' + esc(active.ph) + "</span>" : "") +
+      "<p>" + esc(active.guide || "") + "</p>";
+  }
+  var editingPreset = presetById(state.editingPresetId);
+  $("presetEditing").hidden = !editingPreset;
+  if (editingPreset) {
+    $("presetEditing").textContent = "「" + editingPreset.name + "」を編集中です。上の基剤・比率や下の配合を変えて、「上書き保存」を押してください。名前も下の欄で変えられます。";
+  }
+  $("presetSave").textContent = editingPreset ? "上書き保存" : "現在の配合を保存";
+  $("presetCancel").hidden = !editingPreset;
+}
+function mixPresetById(id) {
+  return state.mixPresets.filter(function (p) { return p.id === id; })[0] || null;
+}
+function mixEditorHtml(mp) {
+  var confirming = state.pendingMixDeleteId === mp.id;
+  var unit = mp.baseUnit === "pct" ? "%" : "比";
+  var rows = mp.bases.map(function (b, i) {
+    var options = baseDropdownDrugs(b.key).map(function (d) {
+      return '<option value="' + esc(d.name) + '"' +
+        (d.name === b.key ? " selected" : "") + ">" +
+        baseOptionLabel(d, false) + "</option>";
+    }).join("") +
+      '<option value="__custom"' + (!b.key ? " selected" : "") + ">その他（名前入力）</option>";
+    return '<div class="mix-base-row">' +
+        '<select class="mix-base-select" data-mix-base-select="' + i + '" aria-label="プリセットの基剤を選ぶ">' + options + "</select>" +
+        '<div class="share-box"><input type="text" inputmode="decimal" value="' + fmtShare(b.share) +
+          '" data-mix-base-share="' + i + '" aria-label="基剤の' +
+          (mp.baseUnit === "pct" ? "％" : "比率") + '" /><span class="unit">' + unit + "</span></div>" +
+        (mp.bases.length > 1
+          ? '<button type="button" class="del" data-mix-base-del="' + i + '" aria-label="この基剤をプリセットから外す">×</button>'
+          : "") +
+      "</div>" +
+      (!b.key
+        ? '<input class="mix-custom-name" type="text" value="' + esc(b.name) +
+          '" placeholder="基剤名を入力" data-mix-base-name="' + i +
+          '" aria-label="基剤名" autocomplete="off" />'
+        : "");
+  }).join("");
+  var unitSeg = mp.add ? "" :
+    '<div class="mix-editor-row"><span class="lbl">混ぜ方</span>' +
+      '<div class="seg seg-compact" role="group" aria-label="プリセットの混ぜ方">' +
+        '<button type="button" data-mix-unit="ratio" aria-pressed="' + (mp.baseUnit === "ratio") + '">比率</button>' +
+        '<button type="button" data-mix-unit="pct" aria-pressed="' + (mp.baseUnit === "pct") + '">％</button>' +
+      "</div></div>";
+  return '<div class="mix-editor">' +
+    '<label class="mix-editor-lbl">プリセット名' +
+      '<input class="mix-name-input" type="text" value="' + esc(mp.name) +
+        '" data-mix-name="' + mp.id + '" aria-label="プリセット名" autocomplete="off" /></label>' +
+    unitSeg +
+    '<div class="mix-editor-row"><span class="lbl">適用方法</span>' +
+      '<div class="seg seg-compact" role="group" aria-label="プリセットの適用方法">' +
+        '<button type="button" data-mix-mode="set" aria-pressed="' + (!mp.add) + '">置き換え</button>' +
+        '<button type="button" data-mix-mode="add" aria-pressed="' + (!!mp.add) + '">今の基剤に追加</button>' +
+      "</div></div>" +
+    rows +
+    '<div class="preset-actions">' +
+      '<button type="button" data-mix-base-add="1">＋ 基剤を追加</button>' +
+      '<button type="button" data-mix-close="1">閉じる</button>' +
+      '<button type="button"' + (confirming ? ' class="danger"' : "") +
+        ' data-mix-del="' + mp.id + '">' + (confirming ? "本当に削除" : "このプリセットを削除") + "</button>" +
+    "</div>" +
+    (mp.add
+      ? '<p class="mix-editor-note">「今の基剤に追加」では、上の％ぶんを基剤合計から取り、残りを今の基剤で分け合います。</p>'
+      : "") +
+  "</div>";
+}
+function renderMixPresets() {
+  var box = $("mixPresetList");
+  if (!box) return;
+  var html = state.mixPresets.map(function (mp) {
+    var editing = state.editingMixId === mp.id;
+    return '<div class="mix-preset-row">' +
+      '<button type="button" class="chip mix-apply" data-mix-apply="' + mp.id +
+        '" aria-label="基剤プリセット「' + esc(mp.name) + '」を適用">' +
+        '<span data-mix-chip-name="' + mp.id + '">' + esc(mp.name) + "</span></button>" +
+      '<button type="button" class="edit-btn" data-mix-edit="' + mp.id +
+        '" aria-label="基剤プリセット「' + esc(mp.name) + '」を編集" title="編集">' + PENCIL + "</button>" +
+    "</div>" + (editing ? mixEditorHtml(mp) : "");
+  }).join("");
+  html += '<button type="button" class="chip" data-mix-add-current="1">＋ 現在の基剤ミックスをプリセットに追加</button>';
+  box.innerHTML = html;
+}
+function applyMixPreset(mp) {
+  if (!mp.bases.length) {
+    toast("このプリセットには基剤が入っていません");
+    return;
+  }
+  if (mp.add) {
+    var targetKeys = mp.bases.map(function (b) { return b.key; });
+    var others = state.bases.filter(function (b) { return targetKeys.indexOf(b.key) === -1; });
+    if (!others.length) {
+      toast("先にメインの基剤を選んでください");
+      return;
+    }
+    /* 今の基剤を％指定に直してから、プリセットの％ぶんを差し引いて割り当てる */
+    if (state.baseUnit !== "pct") {
+      var sum0 = state.bases.reduce(function (a, b) { return a + b.share; }, 0);
+      state.bases.forEach(function (b) {
+        b.share = sum0 > 0 ? Math.round(b.share / sum0 * 1000) / 10 : 100 / state.bases.length;
+      });
+      state.baseUnit = "pct";
+    }
+    var addSum = clamp(mp.bases.reduce(function (a, b) { return a + b.share; }, 0), 0, 99);
+    var rest = 100 - addSum;
+    var osum = others.reduce(function (a, b) { return a + b.share; }, 0);
+    others.forEach(function (b) {
+      b.share = osum > 0 ? Math.round(b.share / osum * rest * 10) / 10 : rest / others.length;
+    });
+    mp.bases.forEach(function (b) {
+      var ex = b.key ? baseByKey(b.key) : null;
+      if (ex) {
+        ex.share = b.share;
+      } else {
+        var d = b.key ? drugByName(b.key) : null;
+        state.bases.push({ id: ++uid, key: b.key || null, name: b.name || "",
+          share: b.share, color: d ? d.color : "", ph: d ? d.ph : "" });
+      }
+    });
+    renderBaseRows();
+    update();
+    toast("「" + mp.name + "」を基剤ミックスに反映しました");
+    return;
+  }
+  state.baseUnit = mp.baseUnit === "pct" ? "pct" : "ratio";
+  state.bases = mp.bases.map(function (b) {
+    var d = b.key ? drugByName(b.key) : null;
+    return { id: ++uid, key: b.key || null, name: b.name || "", share: b.share || 1,
+             color: d ? d.color : "", ph: d ? d.ph : "" };
+  });
+  /* 基剤ミックスに入れた薬剤が添加剤側にも残っていたら取り除く（基剤追加と同じ扱い） */
+  var before = state.items.length;
+  state.items = state.items.filter(function (it) {
+    return !it.key || !baseByKey(it.key);
+  });
+  if (state.items.length !== before) renderItems();
+  renderBaseRows();
+  update();
+  toast("「" + mp.name + "」を基剤ミックスに反映しました");
+}
+function renderSilkChips() {
+  $("silkChips").innerHTML = SILK.map(function (s, i) {
+    return '<button type="button" class="chip' + (i === state.silkIdx ? " on" : "") +
+      '" data-silk="' + i + '">' + esc(s.label) + "</button>";
+  }).join("");
+}
+
+function drugCheckRowHtml(d, showUsage) {
+  var on = d.group === "基剤" ? !!baseByKey(d.name) : !!findByKey(d.name);
+  var meta = "";
+  if (showUsage && d.usage > 0) meta = '<span class="meta">×' + d.usage + "</span>";
+  else if (phToShow(d.name, d.ph)) meta = '<span class="meta">pH ' + esc(d.ph) + "</span>";
+  return '<label class="drug-check-row' + (on ? " on" : "") + '">' +
+    '<input type="checkbox" data-drug-check="' + esc(d.name) + '"' + (on ? " checked" : "") + ' aria-label="' + esc(d.name) + '" />' +
+    '<span class="cdot" style="background:' + esc(d.color || "#94a3b8") + '"></span>' +
+    '<span class="drug-check-name">' + esc(d.name) + "</span>" + meta + "</label>";
+}
+function syncDrugDropdown() {
+  var btn = $("drugDropdownBtn");
+  var panel = $("drugDropdownPanel");
+  if (!btn || !panel) return;
+  var open = !!state.drugDropdownOpen;
+  panel.hidden = !open;
+  btn.setAttribute("aria-expanded", String(open));
+  var selected = state.items.length + state.bases.length;
+  var badge = $("drugDropdownCount");
+  var label = $("drugDropdownLabel");
+  if (badge) badge.textContent = selected ? selected + "件選択中" : "";
+  if (label) label.textContent = open ? "薬剤を選ぶ（閉じる）" : "薬剤を選ぶ";
+}
+function renderPalette() {
+  syncDrugDropdown();
+  var html = "";
+  /* ヘッダーの「配合／カラー」切り替えで「薬剤を選ぶ」の表示グループが変わる。
+     配合：COLOR・OXは出さない。
+     カラー：COLOR・OXを先頭に出し、基剤グループは出さない。 */
+  var groups = state.view === "color"
+    ? ["COLOR", "OX", "還元剤", "添加剤", "トリートメント"]
+    : ["基剤", "還元剤", "添加剤", "トリートメント"];
+  groups.forEach(function (group) {
+    var list = drugsInGroup(group);
+    if (!list.length) return;
+    var inCount = list.filter(function (d) {
+      return group === "基剤" ? !!baseByKey(d.name) : !!findByKey(d.name);
+    }).length;
+    var open = !!state.openGroups[group];
+    var title = group === "基剤" ? "基剤（基剤ミックスに追加）" : group;
+    html += '<details class="group" data-group="' + esc(group) + '"' + (open ? " open" : "") + ">" +
+      "<summary class=\"" + (titleLenW(title) <= 7 ? "fs-lg" : "") + "\">" + esc(title) +
+      '<span class="count">' + list.length + "件</span>" +
+      (inCount ? '<span class="in-count">配合中 ' + inCount + "</span>" : "") +
+      CHEV + "</summary>" +
+      '<div class="drug-check-list">' + list.map(function (d) {
+        return drugCheckRowHtml(d, false);
+      }).join("") + "</div></details>";
+  });
+  $("palette").innerHTML = html;
+  syncDrugDropdown();
+}
+
+function renderItems() {
+  var box = $("ingList");
+  if (!state.items.length) {
+    box.innerHTML = '<p class="empty">配合は空です。上の「薬剤を選ぶ」から追加できます。</p>';
+  } else {
+    box.innerHTML = state.items.map(function (it, i) {
+      var note = NOTES[it.key] || "";
+      var tags = "";
+      if (it.group) tags += '<span class="tag">' + esc(it.group) + "</span>";
+      if (phToShow(it.name, it.ph)) tags += '<span class="tag ph">pH ' + esc(it.ph) + "</span>";
+      return '<div class="ing" data-row="' + it.id + '">' +
+        '<div class="ing-top">' +
+          '<span class="dot" style="background:' + segColor(it.color, i) + '"></span>' +
+          '<div class="ing-name-wrap">' +
+            '<div class="ing-name-row">' +
+              '<input class="ing-name" type="text" value="' + esc(it.name) + '" placeholder="薬剤名を入力" title="タップして名前を編集" data-name="' + it.id + '" aria-label="薬剤名（タップして編集）" autocomplete="off" />' +
+              '<button type="button" class="edit-btn" data-edit-name="' + it.id + '" aria-label="' + esc(dispName(it.name)) + 'の名前を編集" title="名前を編集">' + PENCIL + "</button>" +
+            "</div>" +
+            (tags ? '<div class="ing-tags">' + tags + "</div>" : "") +
+            (note ? '<div class="ing-note">' + esc(note) + "</div>" : "") +
+          "</div>" +
+          '<div class="ing-g"><div class="g"><span data-g="' + it.id + '">–</span><small> g</small></div>' +
+          '<div class="cum">累計 <span data-cum="' + it.id + '">–</span>g</div></div>' +
+          '<button type="button" class="del" data-del="' + it.id + '" aria-label="' + esc(dispName(it.name)) + 'を削除">×</button>' +
+        "</div>" +
+        '<div class="pct-row">' +
+          '<span class="lbl">基剤合計比</span>' +
+          '<div class="pct-box"><input type="text" inputmode="decimal" value="' + fmtPct(it.pct) +
+            '" data-pct="' + it.id + '" aria-label="' + esc(dispName(it.name)) + 'の％" /><span class="unit">%</span></div>' +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+  renderPalette();
+}
+
+function baseMixText(c) {
+  if (!c.baseRows.length) {
+    return "";
+  }
+  if (c.baseRows.length === 1) {
+    return esc(dispName(c.baseRows[0].b.name)) + " 単体 <b>" + fmt(c.base) + "g</b>";
+  }
+  if (state.baseUnit === "ratio") {
+    return c.baseRows.map(function (r) { return esc(dispName(r.b.name)); }).join("：") +
+      " ＝ <b>" + c.baseRows.map(function (r) { return fmtShare(r.b.share); }).join("：") + "</b>" +
+      "（" + c.baseRows.map(function (r) { return fmt(r.g) + "g"; }).join("：") +
+      "／基剤合計 " + fmt(c.base) + "g）";
+  }
+  return c.baseRows.map(function (r) {
+    return esc(dispName(r.b.name)) + " <b>" + fmtPct(r.frac * 100) + "%</b>";
+  }).join(" ＋ ") +
+    "（" + c.baseRows.map(function (r) { return fmt(r.g) + "g"; }).join("＋") +
+    "／基剤合計 " + fmt(c.base) + "g）";
+}
+function update() {
+  var c = calc();
+  $("amountLabel").textContent = state.mode === "base" ? "基剤合計量" : "総量";
+  $("amount").setAttribute("aria-label", state.mode === "base" ? "基剤合計量（g）" : "総量（g）");
+  $("derived").innerHTML = state.mode === "base"
+    ? "添加分 合計 <strong>" + fmtPct(c.sumPct) + "%</strong>（基剤合計比）／ 全体 <strong>" + fmt(c.total) + "g</strong>"
+    : "基剤合計は <strong>" + fmt(c.base) + "g</strong>（添加分 合計 " + fmtPct(c.sumPct) + "%・基剤合計比）";
+  c.baseRows.forEach(function (r) {
+    var gEl = document.querySelector('[data-base-g="' + r.b.id + '"]');
+    var pEl = document.querySelector('[data-base-pct="' + r.b.id + '"]');
+    if (gEl) gEl.textContent = fmt(r.g);
+    if (pEl) pEl.textContent = fmtPct(r.frac * 100);
+  });
+  $("baseMixSummary").innerHTML = baseMixText(c);
+  $("baseMixSummary").hidden = !c.baseRows.length;
+
+  var cum = c.base;
+  c.rows.forEach(function (r) {
+    cum += r.g;
+    var gEl = document.querySelector('[data-g="' + r.it.id + '"]');
+    var cEl = document.querySelector('[data-cum="' + r.it.id + '"]');
+    if (gEl) gEl.textContent = fmt(r.g);
+    if (cEl) cEl.textContent = fmt(cum);
+  });
+
+  $("totalN").textContent = fmt(c.total);
+  $("bottomTotal").textContent = fmt(c.total) + " g";
+  $("totalSub").textContent = !c.baseRows.length
+    ? "基剤未選択 ＋ 添加分 " + fmt(c.total - c.base) + "g（基剤合計比 " + fmtPct(c.sumPct) + "%）"
+    : "基剤合計 " + fmt(c.base) + "g（" +
+      c.baseRows.map(function (r) { return dispName(r.b.name) + " " + fmt(r.g) + "g"; }).join("＋") +
+      "）＋ 添加分 " + fmt(c.total - c.base) + "g（基剤合計比 " + fmtPct(c.sumPct) + "%）";
+
+  var segs = c.baseRows.map(function (r) {
+    return { name: dispName(r.b.name), g: r.g, color: r.color };
+  }).concat(
+    c.rows.map(function (r) { return { name: dispName(r.it.name), g: r.g, color: r.color }; })
+  );
+  $("bar").innerHTML = segs.map(function (s) {
+    var w = c.total > 0 ? (s.g / c.total * 100) : 0;
+    return '<div style="width:' + w + "%;background:" + s.color + '"></div>';
+  }).join("");
+  $("legend").innerHTML = segs.filter(function (s) { return s.g > 0; }).map(function (s) {
+    return "<span><i style=\"background:" + s.color + '\"></i>' + esc(s.name) + " " + fmt(s.g) + "g</span>";
+  }).join("");
+
+  var c50 = findByKey("C50");
+  var t50 = findByKey("T50");
+  var chk = $("ratioCheck");
+  if (c50 && t50 && c50.pct > 0 && t50.pct > 0) {
+    var ratio = c50.pct / t50.pct;
+    chk.hidden = false;
+    chk.innerHTML = "還元剤 <b>" + esc(dispName(c50.name)) + "：" + esc(dispName(t50.name)) + " ＝ " +
+      (Math.round(ratio * 10) / 10) + " ： 1</b>" +
+      " ／ 合計 <b>" + fmtPct(c50.pct + t50.pct) + "%</b>" +
+      "<p>C50：T50は合計に対して2：1が黄金比。通常は合計20%前後で、割れない時はC50多めで合計が20%を若干超えても可。</p>";
+  } else {
+    chk.hidden = true;
+  }
+
+  var w = 0;
+  var lis = [];
+  c.baseRows.forEach(function (r, i) {
+    w += r.g;
+    var shareNote = c.baseRows.length > 1
+      ? (state.baseUnit === "ratio"
+          ? "比率 " + fmtShare(r.b.share) + "・基剤比 " + fmtPct(r.frac * 100) + "%"
+          : "基剤比 " + fmtPct(r.frac * 100) + "%")
+      : "基剤";
+    lis.push('<li><span class="no">' + (i + 1) + '</span><span class="nm">' + esc(dispName(r.b.name)) +
+      "<small>" + esc(shareNote) + '</small></span><span class="add">＋' + fmt(r.g) +
+      'g</span><span class="cum">' + fmt(w) + "g</span></li>");
+  });
+  c.rows.forEach(function (r, i) {
+    w += r.g;
+    lis.push('<li><span class="no">' + (c.baseRows.length + i + 1) + '</span><span class="nm">' + esc(dispName(r.it.name)) +
+      " " + fmtPct(r.it.pct) + "%" +
+      (r.it.group ? "<small>" + esc(r.it.group) + "</small>" : "") +
+      '</span><span class="add">＋' + fmt(r.g) +
+      'g</span><span class="cum">' + fmt(w) + "g</span></li>");
+  });
+  $("weighList").innerHTML = lis.join("");
+
+  updateSilk(c);
+}
+
+function silkCalc(c) {
+  var s = SILK[state.silkIdx];
+  var silkRow = findByKey("マナ絹");
+  var preTotal = c.total - (silkRow ? c.base * silkRow.pct / 100 : 0);
+  var g = preTotal * s.pct / 100;
+  var basePct = c.base > 0 ? g / c.base * 100 : 0;
+  return { s: s, preTotal: preTotal, g: g, basePct: basePct };
+}
+function updateSilk(c) {
+  var r = silkCalc(c);
+  $("silkResult").innerHTML =
+    '<span class="big">' + fmt(r.g) + " g</span>" +
+    "<p>" + esc(r.s.label) + "：" + esc(r.s.note) +
+    "。添加前総量 " + fmt(r.preTotal) + "g の " + fmtPct(r.s.pct) + "% ＝ " + fmt(r.g) +
+    "g（基剤合計比では " + fmtPct(r.basePct) + "%）</p>";
+}
+
+function recipeText() {
+  var c = calc();
+  var lines = [];
+  if (!c.baseRows.length) {
+    lines.push("基剤未選択（基剤合計 " + fmt(c.base) + "g）");
+  } else if (c.baseRows.length === 1) {
+    lines.push(dispName(c.baseRows[0].b.name) + " " + fmt(c.base) + "g（基剤）");
+  } else {
+    lines.push("基剤合計 " + fmt(c.base) + "g");
+    c.baseRows.forEach(function (r) {
+      var spec = state.baseUnit === "ratio"
+        ? "比率 " + fmtShare(r.b.share) + "（基剤比 " + fmtPct(r.frac * 100) + "%）"
+        : "基剤比 " + fmtPct(r.frac * 100) + "%";
+      lines.push("　" + dispName(r.b.name) + " " + spec + " … " + fmt(r.g) + "g");
+    });
+  }
+  c.rows.forEach(function (r) {
+    lines.push(dispName(r.it.name) + " " + fmtPct(r.it.pct) + "%（基剤合計比）… " + fmt(r.g) + "g" +
+      (r.it.group ? "（" + r.it.group + "）" : ""));
+  });
+  lines.push("合計 " + fmt(c.total) + "g");
+  return lines.join("\n");
+}
+var toastTimer = null;
+function toast(msg) {
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+}
+function copyRecipe() {
+  var text = recipeText();
+  function done() { toast("配合をコピーしました"); }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch (e) { toast("コピーできませんでした"); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+}
+
+/* 基剤ミックスへ追加。比率指定では1部、％指定では基剤合計の10%
+   （既存の基剤を合計90%へ比例縮小）で入れる。 */
+function addBase(drug) {
+  if (drug && baseByKey(drug.name)) {
+    toast(drug.name + " はもう基剤ミックスに入っています");
+    return null;
+  }
+  var added;
+  if (state.baseUnit === "pct") {
+    if (!state.bases.length) {
+      added = mkBase(drug, 100);
+    } else {
+      var sum = state.bases.reduce(function (a, b) { return a + b.share; }, 0);
+      state.bases.forEach(function (b) {
+        b.share = sum > 0 ? Math.round(b.share / sum * 90 * 10) / 10 : 90 / state.bases.length;
+      });
+      added = mkBase(drug, 10);
+    }
+  } else {
+    added = mkBase(drug, 1);
+  }
+  state.bases.push(added);
+  var dup = drug ? findByKey(drug.name) : null;
+  if (dup) {
+    state.items = state.items.filter(function (x) { return x.id !== dup.id; });
+    renderItems();
+  }
+  renderBaseRows();
+  update();
+  return added;
+}
+function setBaseUnit(unit) {
+  if (state.baseUnit === unit) return;
+  var sum = state.bases.reduce(function (a, b) { return a + b.share; }, 0);
+  if (sum > 0 && state.bases.length > 1) {
+    if (unit === "pct") {
+      state.bases.forEach(function (b) {
+        b.share = Math.round(b.share / sum * 1000) / 10;
+      });
+    } else {
+      var min = Math.min.apply(null, state.bases.map(function (b) { return b.share; }));
+      if (min > 0) {
+        state.bases.forEach(function (b) {
+          b.share = Math.round(b.share / min * 100) / 100;
+        });
+      }
+    }
+  } else if (state.bases.length === 1) {
+    state.bases[0].share = unit === "pct" ? 100 : 1;
+  }
+  state.baseUnit = unit;
+  renderBaseRows();
+  update();
+  toast(unit === "pct"
+    ? "基剤の混ぜ方を％で指定します"
+    : "基剤の混ぜ方を比率で指定します");
+}
+function addDrug(drug) {
+  if (drug.group === "基剤") {
+    var added = addBase(drug);
+    if (added) {
+      toast(drug.name + " を基剤ミックスに追加しました（" +
+        (state.baseUnit === "pct" ? "基剤比10%" : "比率1比") + "）");
+    }
+    return;
+  }
+  var exists = findByKey(drug.name);
+  if (exists) {
+    var input = document.querySelector('[data-pct="' + exists.id + '"]');
+    if (input) {
+      input.scrollIntoView({ block: "center", behavior: "smooth" });
+      input.focus(); input.select();
+    }
+    toast(dispName(exists.name) + " はもう配合に入っています");
+    return;
+  }
+  state.items.push(mkIng(drug, DEFAULT_PCT[drug.name] || 0));
+  renderItems();
+  update();
+  toast(drug.name + "（" + drug.group + "）を追加しました");
+}
+function removeDrug(drug) {
+  if (drug.group === "基剤") {
+    if (!baseByKey(drug.name)) return;
+    state.bases = state.bases.filter(function (b) { return b.key !== drug.name; });
+    if (state.bases.length === 1) {
+      state.bases[0].share = state.baseUnit === "pct" ? 100 : 1;
+    }
+    renderBaseRows();
+    update();
+    toast(drug.name + " を基剤ミックスから外しました");
+    return;
+  }
+  if (!findByKey(drug.name)) return;
+  state.items = state.items.filter(function (x) { return x.key !== drug.name; });
+  renderItems();
+  update();
+  toast(drug.name + " を配合から外しました");
+}
+
+function setAmount(v, syncInput) {
+  state.amount = clamp(Math.round(v * 10) / 10, 0, 9999);
+  if (syncInput !== false) $("amount").value = fmtPct(state.amount);
+  update();
+}
+/* 基剤合計量も他の数値欄と同じ直接入力（タップでテンキー表示）。
+   入力するたびに再計算し、欄を離れたら表示を整える */
+$("amount").addEventListener("input", function (e) {
+  setAmount(parseNum(e.target.value), false);
+});
+$("amount").addEventListener("blur", function () { $("amount").value = fmtPct(state.amount); });
+$("amount").addEventListener("keydown", function (e) {
+  if (e.key === "Enter") e.target.blur();
+});
+$("amountBox").addEventListener("click", function (e) {
+  if (e.target !== $("amount")) $("amount").focus();
+});
+function baseById(id) {
+  return state.bases.filter(function (b) { return b.id === id; })[0];
+}
+$("baseUnitRatio").addEventListener("click", function () { setBaseUnit("ratio"); });
+$("baseUnitPct").addEventListener("click", function () { setBaseUnit("pct"); });
+$("baseDropdownBtn").addEventListener("click", function () {
+  state.baseDropdownOpen = !state.baseDropdownOpen;
+  syncBaseDropdown();
+});
+$("basePalette").addEventListener("change", function (e) {
+  var input = e.target.closest ? e.target.closest("[data-base-check]") : null;
+  if (!input) return;
+  var drug = drugByName(input.dataset.baseCheck);
+  if (!drug) return;
+  if (input.checked) {
+    if (addBase(drug)) {
+      toast(drug.name + " を基剤ミックスに追加しました（" +
+        (state.baseUnit === "pct" ? "基剤比10%" : "比率1比") + "）");
+    }
+  } else {
+    removeDrug(drug);
+  }
+});
+$("basePalette").addEventListener("click", function (e) {
+  var customBtn = e.target.closest ? e.target.closest("[data-base-custom]") : null;
+  if (!customBtn) return;
+  var added = addBase(null);
+  if (added) {
+    var nameInput = document.querySelector('[data-base-name="' + added.id + '"]');
+    if (nameInput) { nameInput.focus(); nameInput.select(); }
+    toast("基剤を追加しました。名前を書き換えてください");
+  }
+});
+/* 基剤ミックスのプリセット：適用・編集（名前／基剤／比率・％／適用方法）・追加・削除 */
+var mixDeleteTimer = null;
+function editingMix() { return mixPresetById(state.editingMixId); }
+$("mixPresetList").addEventListener("click", function (e) {
+  var t = e.target.closest ? e.target : null;
+  if (!t || !t.closest) return;
+  var applyBtn = t.closest("[data-mix-apply]");
+  if (applyBtn) {
+    var ap = mixPresetById(parseInt(applyBtn.dataset.mixApply, 10));
+    if (ap) applyMixPreset(ap);
+    return;
+  }
+  var editBtn = t.closest("[data-mix-edit]");
+  if (editBtn) {
+    var eid = parseInt(editBtn.dataset.mixEdit, 10);
+    state.editingMixId = state.editingMixId === eid ? null : eid;
+    state.pendingMixDeleteId = null;
+    renderMixPresets();
+    return;
+  }
+  var addCurrent = t.closest("[data-mix-add-current]");
+  if (addCurrent) {
+    if (!state.bases.length) {
+      toast("先に基剤を選んでください");
+      return;
+    }
+    var np = {
+      id: ++uid,
+      name: "マイプリセット " + (state.mixPresets.length + 1),
+      baseUnit: state.baseUnit, add: false,
+      bases: state.bases.map(function (b) {
+        return { key: b.key, name: b.name, share: b.share };
+      })
+    };
+    state.mixPresets.push(np);
+    state.editingMixId = np.id;
+    state.pendingMixDeleteId = null;
+    renderMixPresets();
+    var nameInput = document.querySelector('[data-mix-name="' + np.id + '"]');
+    if (nameInput) { nameInput.focus(); nameInput.select(); }
+    toast("現在の基剤ミックスをプリセットに追加しました。名前や数値を変えられます");
+    return;
+  }
+  var mp = editingMix();
+  if (!mp) return;
+  var closeBtn = t.closest("[data-mix-close]");
+  if (closeBtn) {
+    state.editingMixId = null;
+    state.pendingMixDeleteId = null;
+    renderMixPresets();
+    return;
+  }
+  var unitBtn = t.closest("[data-mix-unit]");
+  if (unitBtn) {
+    mp.baseUnit = unitBtn.dataset.mixUnit === "pct" ? "pct" : "ratio";
+    renderMixPresets();
+    return;
+  }
+  var modeBtn = t.closest("[data-mix-mode]");
+  if (modeBtn) {
+    mp.add = modeBtn.dataset.mixMode === "add";
+    if (mp.add) mp.baseUnit = "pct";
+    renderMixPresets();
+    return;
+  }
+  var baseAdd = t.closest("[data-mix-base-add]");
+  if (baseAdd) {
+    mp.bases.push({ key: null, name: "", share: mp.baseUnit === "pct" ? 10 : 1 });
+    renderMixPresets();
+    var customInput = $("mixPresetList").querySelector(
+      '[data-mix-base-name="' + (mp.bases.length - 1) + '"]');
+    if (customInput) { customInput.focus(); }
+    return;
+  }
+  var baseDel = t.closest("[data-mix-base-del]");
+  if (baseDel) {
+    mp.bases.splice(parseInt(baseDel.dataset.mixBaseDel, 10), 1);
+    renderMixPresets();
+    return;
+  }
+  var delBtn = t.closest("[data-mix-del]");
+  if (delBtn) {
+    var delId = parseInt(delBtn.dataset.mixDel, 10);
+    var target = mixPresetById(delId);
+    if (!target) return;
+    if (state.pendingMixDeleteId === delId) {
+      clearTimeout(mixDeleteTimer);
+      state.pendingMixDeleteId = null;
+      state.mixPresets = state.mixPresets.filter(function (p) { return p.id !== delId; });
+      if (state.editingMixId === delId) state.editingMixId = null;
+      renderMixPresets();
+      toast("「" + target.name + "」を削除しました");
+    } else {
+      state.pendingMixDeleteId = delId;
+      renderMixPresets();
+      clearTimeout(mixDeleteTimer);
+      mixDeleteTimer = setTimeout(function () {
+        if (state.pendingMixDeleteId === delId) {
+          state.pendingMixDeleteId = null;
+          renderMixPresets();
+        }
+      }, 3000);
+    }
+  }
+});
+$("mixPresetList").addEventListener("change", function (e) {
+  var sel = e.target.closest ? e.target.closest("[data-mix-base-select]") : null;
+  if (!sel) return;
+  var mp = editingMix();
+  if (!mp) return;
+  var b = mp.bases[parseInt(sel.dataset.mixBaseSelect, 10)];
+  if (!b) return;
+  if (sel.value === "__custom") {
+    b.key = null;
+  } else {
+    var drug = drugByName(sel.value);
+    if (!drug) return;
+    b.key = drug.name;
+    b.name = drug.name;
+  }
+  renderMixPresets();
+});
+$("mixPresetList").addEventListener("input", function (e) {
+  if (!e.target.closest) return;
+  var mp = editingMix();
+  var nameInput = e.target.closest("[data-mix-name]");
+  if (nameInput) {
+    var target = mixPresetById(parseInt(nameInput.dataset.mixName, 10));
+    if (target) {
+      target.name = nameInput.value;
+      var chipName = document.querySelector('[data-mix-chip-name="' + target.id + '"]');
+      if (chipName) chipName.textContent = nameInput.value;
+    }
+    return;
+  }
+  if (!mp) return;
+  var shareInput = e.target.closest("[data-mix-base-share]");
+  if (shareInput) {
+    var sb = mp.bases[parseInt(shareInput.dataset.mixBaseShare, 10)];
+    if (sb) sb.share = clamp(parseNum(shareInput.value), 0, 999);
+    return;
+  }
+  var baseNameInput = e.target.closest("[data-mix-base-name]");
+  if (baseNameInput) {
+    var nb = mp.bases[parseInt(baseNameInput.dataset.mixBaseName, 10)];
+    if (nb) nb.name = baseNameInput.value;
+  }
+});
+$("mixPresetList").addEventListener("focusout", function (e) {
+  var shareInput = e.target.closest ? e.target.closest("[data-mix-base-share]") : null;
+  if (!shareInput) return;
+  var mp = editingMix();
+  if (!mp) return;
+  var b = mp.bases[parseInt(shareInput.dataset.mixBaseShare, 10)];
+  if (b) shareInput.value = fmtShare(b.share);
+});
+$("mixPresetList").addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && e.target.closest && e.target.closest("[data-mix-name]")) e.target.blur();
+});
+$("baseList").addEventListener("change", function (e) {
+  var sel = e.target.closest("[data-base-select]");
+  if (!sel) return;
+  var b = baseById(parseInt(sel.dataset.baseSelect, 10));
+  if (!b) return;
+  if (sel.value === "__custom") {
+    b.key = null; b.color = ""; b.ph = "";
+    renderBaseRows();
+    update();
+    var nameInput = document.querySelector('[data-base-name="' + b.id + '"]');
+    if (nameInput) { nameInput.focus(); nameInput.select(); }
+    return;
+  }
+  var drug = drugByName(sel.value);
+  if (!drug) return;
+  if (drug.name !== b.key && baseByKey(drug.name)) {
+    toast(drug.name + " はもう基剤ミックスに入っています");
+    renderBaseRows();
+    update();
+    return;
+  }
+  b.key = drug.name;
+  b.name = drug.name;
+  b.color = drug.color;
+  b.ph = drug.ph;
+  var dup = findByKey(drug.name);
+  if (dup) {
+    state.items = state.items.filter(function (x) { return x.id !== dup.id; });
+    renderItems();
+  }
+  renderBaseRows();
+  update();
+});
+$("baseList").addEventListener("click", function (e) {
+  var editName = e.target.closest("[data-base-edit-name]");
+  if (editName) {
+    var nameEl = document.querySelector('[data-base-name="' + editName.dataset.baseEditName + '"]');
+    if (nameEl) { nameEl.focus(); nameEl.select(); }
+    return;
+  }
+  var del = e.target.closest("[data-base-del]");
+  if (del && state.bases.length > 1) {
+    var did = parseInt(del.dataset.baseDel, 10);
+    state.bases = state.bases.filter(function (x) { return x.id !== did; });
+    if (state.bases.length === 1) {
+      state.bases[0].share = state.baseUnit === "pct" ? 100 : 1;
+    }
+    renderBaseRows();
+    update();
+  }
+});
+$("baseList").addEventListener("input", function (e) {
+  var shareInput = e.target.closest("[data-base-share]");
+  if (shareInput) {
+    var b = baseById(parseInt(shareInput.dataset.baseShare, 10));
+    if (b) { b.share = clamp(parseNum(shareInput.value), 0, 999); update(); }
+    return;
+  }
+  var nameInput = e.target.closest("[data-base-name]");
+  if (nameInput) {
+    var nb = baseById(parseInt(nameInput.dataset.baseName, 10));
+    if (nb) { nb.name = nameInput.value; update(); }
+  }
+});
+$("baseList").addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && e.target.closest && e.target.closest("[data-base-name]")) e.target.blur();
+});
+$("baseList").addEventListener("focusout", function (e) {
+  var shareInput = e.target.closest ? e.target.closest("[data-base-share]") : null;
+  if (shareInput) {
+    var b = baseById(parseInt(shareInput.dataset.baseShare, 10));
+    if (b) shareInput.value = fmtShare(b.share);
+  }
+});
+
+function setMode(mode) {
+  if (state.mode === mode) return;
+  var c = calc();
+  state.mode = mode;
+  state.amount = Math.round((mode === "total" ? c.total : c.base) * 10) / 10;
+  $("amount").value = fmtPct(state.amount);
+  $("modeBase").setAttribute("aria-pressed", String(mode === "base"));
+  $("modeTotal").setAttribute("aria-pressed", String(mode === "total"));
+  update();
+  toast(mode === "total" ? "総量から基剤合計量を計算します" : "基剤合計量から計算します");
+}
+$("modeBase").addEventListener("click", function () { setMode("base"); });
+$("modeTotal").addEventListener("click", function () { setMode("total"); });
+
+/* ヘッダーの「配合／カラー」切り替え：
+   「薬剤を選ぶ」に出るグループが変わる（配合はCOLOR・OXなし、
+   カラーはCOLOR・OXが先頭で基剤なし）。
+   ②「基剤の種類と比率」セクションは配合モードでのみ表示し、
+   カラーモードでは表示しない。プリセットもモードごとに別々で、
+   カラーモードではカラー専用プリセットだけを表示する。
+   入力中の配合はそのまま残る。 */
+function syncBaseSection() {
+  var sec = $("baseSection");
+  if (sec) sec.hidden = state.view === "color";
+}
+function setView(view) {
+  if (state.view === view) return;
+  state.view = view;
+  $("viewFormula").setAttribute("aria-pressed", String(view === "formula"));
+  $("viewColor").setAttribute("aria-pressed", String(view === "color"));
+  syncBaseSection();
+  /* プリセットはモードごとに別々：編集中・適用中などのプリセット状態は
+     前のモードのものを持ち越さず、表示は切り替え先モードの一覧にする */
+  state.editingPresetId = null;
+  state.pendingDeleteId = null;
+  state.expandedPresetId = null;
+  state.activePresetId = null;
+  state.openPresetCats = {};
+  if (typeof presetDeleteTimer !== "undefined" && presetDeleteTimer) {
+    clearTimeout(presetDeleteTimer);
+    presetDeleteTimer = null;
+  }
+  $("presetName").value = "";
+  renderPalette();
+  renderPresets();
+  toast(view === "color"
+    ? "カラーに切り替えました（COLOR・OXが選べます）"
+    : "配合に切り替えました");
+}
+$("viewFormula").addEventListener("click", function () { setView("formula"); });
+$("viewColor").addEventListener("click", function () { setView("color"); });
+
+function setDecimals(d) {
+  state.decimals = d;
+  $("round01").setAttribute("aria-pressed", String(d === 1));
+  $("round001").setAttribute("aria-pressed", String(d === 2));
+  update();
+}
+$("round01").addEventListener("click", function () { setDecimals(1); });
+$("round001").addEventListener("click", function () { setDecimals(2); });
+
+/* 設定パネル（グラム数の小数・フォントの大きさの切り替え入り）の開閉 */
+$("settingsBtn").addEventListener("click", function () {
+  var panel = $("settingsPanel");
+  var open = panel.hidden;
+  panel.hidden = !open;
+  $("settingsBtn").setAttribute("aria-expanded", String(open));
+});
+
+/* フォントの大きさ調節：小／標準／大で主要テキストの倍率を切り替える（画面内だけの表示設定） */
+function setFontScale(scale, activeId) {
+  document.documentElement.style.setProperty("--font-scale", String(scale));
+  ["fontSmall", "fontNormal", "fontLarge"].forEach(function (id) {
+    $(id).setAttribute("aria-pressed", String(id === activeId));
+  });
+}
+$("fontSmall").addEventListener("click", function () { setFontScale(0.88, "fontSmall"); });
+$("fontNormal").addEventListener("click", function () { setFontScale(1, "fontNormal"); });
+$("fontLarge").addEventListener("click", function () { setFontScale(1.18, "fontLarge"); });
+
+/* プリセット・セクション全体の折りたたみ：見出しタップで開閉する */
+$("presetSectionToggle").addEventListener("click", function () {
+  state.presetSectionOpen = !state.presetSectionOpen;
+  syncPresetSection();
+});
+
+/* マナ絹・セクション全体の折りたたみ：見出しタップで開閉する */
+$("silkSectionToggle").addEventListener("click", function () {
+  state.silkSectionOpen = !state.silkSectionOpen;
+  syncSilkSection();
+});
+
+var presetDeleteTimer = null;
+$("presets").addEventListener("click", function (e) {
+  var catBtn = e.target.closest("[data-preset-cat-toggle]");
+  if (catBtn) {
+    var cat = catBtn.dataset.presetCatToggle;
+    if (state.openPresetCats[cat]) {
+      delete state.openPresetCats[cat];
+      /* カテゴリーを閉じたら、中で開いていた詳細も閉じる */
+      var expanded = presetById(state.expandedPresetId);
+      if (expanded && (expanded.cat || "保存したプリセット") === cat) {
+        state.expandedPresetId = null;
+      }
+    } else {
+      state.openPresetCats[cat] = true;
+    }
+    renderPresets();
+    return;
+  }
+  var toggleBtn = e.target.closest("[data-preset-toggle]");
+  if (toggleBtn) {
+    var toggleId = parseInt(toggleBtn.dataset.presetToggle, 10);
+    state.expandedPresetId = state.expandedPresetId === toggleId ? null : toggleId;
+    renderPresets();
+    return;
+  }
+  var delBtn = e.target.closest("[data-preset-del]");
+  if (delBtn) {
+    var delId = parseInt(delBtn.dataset.presetDel, 10);
+    var target = presetById(delId);
+    if (!target) return;
+    if (state.pendingDeleteId === delId) {
+      clearTimeout(presetDeleteTimer);
+      state.pendingDeleteId = null;
+      state.presets = state.presets.filter(function (p) { return p.id !== delId; });
+      if (state.editingPresetId === delId) {
+        state.editingPresetId = null;
+        $("presetName").value = "";
+      }
+      if (state.activePresetId === delId) state.activePresetId = null;
+      if (state.expandedPresetId === delId) state.expandedPresetId = null;
+      renderPresets();
+      toast("「" + target.name + "」を削除しました");
+    } else {
+      state.pendingDeleteId = delId;
+      renderPresets();
+      clearTimeout(presetDeleteTimer);
+      presetDeleteTimer = setTimeout(function () {
+        if (state.pendingDeleteId === delId) {
+          state.pendingDeleteId = null;
+          renderPresets();
+        }
+      }, 3000);
+    }
+    return;
+  }
+  var editBtn = e.target.closest("[data-preset-edit]");
+  if (editBtn) {
+    var ep = presetById(parseInt(editBtn.dataset.presetEdit, 10));
+    if (!ep) return;
+    state.editingPresetId = ep.id;
+    state.expandedPresetId = ep.id;
+    state.openPresetCats[ep.cat || "保存したプリセット"] = true;
+    state.pendingDeleteId = null;
+    applyPreset(ep);
+    $("presetName").value = ep.name;
+    renderPresets();
+    toast("「" + ep.name + "」を読み込みました。変えたら「上書き保存」を押してください");
+    return;
+  }
+  var applyBtn = e.target.closest("[data-preset-apply]");
+  if (applyBtn) {
+    var ap = presetById(parseInt(applyBtn.dataset.presetApply, 10));
+    if (!ap) return;
+    state.expandedPresetId = ap.id;
+    state.openPresetCats[ap.cat || "保存したプリセット"] = true;
+    applyPreset(ap);
+    renderPresets();
+    toast("「" + ap.name + "」を入れました");
+  }
+});
+function savePreset() {
+  var name = $("presetName").value.trim();
+  var editing = presetById(state.editingPresetId);
+  if (!name) {
+    if (editing) { name = editing.name; }
+    else {
+      toast("プリセット名を入れてください");
+      $("presetName").focus();
+      return;
+    }
+  }
+  if (editing) {
+    state.presets[state.presets.indexOf(editing)] = snapshotPreset(editing.id, name, editing);
+    state.editingPresetId = null;
+    state.expandedPresetId = editing.id;
+    state.openPresetCats[editing.cat || "保存したプリセット"] = true;
+    toast("「" + name + "」を上書き保存しました");
+  } else {
+    var saved = snapshotPreset(++uid, name, presetById(state.activePresetId));
+    state.presets.push(saved);
+    state.expandedPresetId = saved.id;
+    state.openPresetCats[saved.cat || "保存したプリセット"] = true;
+    toast("「" + name + "」をプリセットに保存しました");
+  }
+  $("presetName").value = "";
+  renderPresets();
+}
+$("presetSave").addEventListener("click", savePreset);
+$("presetName").addEventListener("keydown", function (e) {
+  if (e.key === "Enter") savePreset();
+});
+$("presetCancel").addEventListener("click", function () {
+  state.editingPresetId = null;
+  $("presetName").value = "";
+  renderPresets();
+  toast("編集をやめました（いまの配合はそのままです）");
+});
+$("presetExport").addEventListener("click", function () {
+  /* 書き出しは今のモードのプリセットだけ（もう一方のモード分は含めない） */
+  var data = presetsForView().map(function (p) {
+    return { name: p.name, cat: p.cat || "", ph: p.ph || "", guide: p.guide || "",
+             baseUnit: p.baseUnit, bases: p.bases, items: p.items };
+  });
+  var text = JSON.stringify(data);
+  var io = $("presetIo");
+  io.value = text;
+  function done() { toast("プリセット" + data.length + "件を書き出してコピーしました"); }
+  function fallback() {
+    io.focus(); io.select();
+    try { document.execCommand("copy"); done(); }
+    catch (err) { toast("書き出しました。テキストをコピーして保管してください"); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+});
+$("presetImport").addEventListener("click", function () {
+  var raw;
+  try { raw = JSON.parse($("presetIo").value); }
+  catch (err) { toast("読み込めませんでした。書き出したテキストをそのまま貼ってください"); return; }
+  if (!Array.isArray(raw)) {
+    toast("読み込めませんでした。書き出したテキストをそのまま貼ってください");
+    return;
+  }
+  var imported = [];
+  raw.forEach(function (r) {
+    if (!r || typeof r.name !== "string" || !r.name.trim() || !Array.isArray(r.items)) return;
+    var bases = null;
+    if (Array.isArray(r.bases) && r.bases.length) {
+      bases = r.bases.filter(function (b) { return b && typeof b.name === "string"; })
+        .map(function (b) {
+          return { key: typeof b.key === "string" ? b.key : null, name: b.name,
+                   share: clamp(parseFloat(b.share) || 1, 0, 999) };
+        });
+      if (!bases.length) bases = null;
+    }
+    var items = r.items.filter(function (it) { return it && typeof it.name === "string"; })
+      .map(function (it) {
+        return { key: typeof it.key === "string" ? it.key : null, name: it.name,
+                 pct: clamp(parseFloat(it.pct) || 0, 0, 300) };
+      });
+    var p = {
+      id: ++uid, view: state.view, name: r.name.trim().slice(0, 60),
+      cat: typeof r.cat === "string" && r.cat.trim() ? r.cat.trim().slice(0, 40) : "保存したプリセット",
+      ph: typeof r.ph === "string" ? r.ph.slice(0, 40) : "",
+      guide: typeof r.guide === "string" ? r.guide.slice(0, 400) : "",
+      baseUnit: r.baseUnit === "pct" ? "pct" : "ratio",
+      bases: bases, items: items
+    };
+    imported.push(p);
+  });
+  if (!imported.length) {
+    toast("読み込めるプリセットがありませんでした");
+    return;
+  }
+  /* 読み込みは今のモード分だけを入れ替える（もう一方のモードのプリセットはそのまま残す） */
+  state.presets = state.presets.filter(function (p) {
+    return presetViewOf(p) !== state.view;
+  }).concat(imported);
+  state.editingPresetId = null;
+  state.pendingDeleteId = null;
+  state.activePresetId = null;
+  state.expandedPresetId = null;
+  state.openPresetCats = {};
+  $("presetName").value = "";
+  renderPresets();
+  toast("プリセット" + imported.length + "件を読み込みました");
+});
+
+$("drugDropdownBtn").addEventListener("click", function () {
+  state.drugDropdownOpen = !state.drugDropdownOpen;
+  syncDrugDropdown();
+});
+$("palette").addEventListener("change", function (e) {
+  var input = e.target.closest ? e.target.closest("[data-drug-check]") : null;
+  if (!input) return;
+  var drug = drugByName(input.dataset.drugCheck);
+  if (!drug) return;
+  if (input.checked) addDrug(drug);
+  else removeDrug(drug);
+});
+$("palette").addEventListener("toggle", function (e) {
+  var d = e.target.closest ? e.target.closest("details.group") : null;
+  if (d) state.openGroups[d.dataset.group] = d.open;
+}, true);
+document.querySelector("[data-custom]").addEventListener("click", function () {
+  var added = mkIng(null, 0);
+  state.items.push(added);
+  renderItems();
+  update();
+  var nameInput = document.querySelector('[data-name="' + added.id + '"]');
+  if (nameInput) {
+    nameInput.scrollIntoView({ block: "center", behavior: "smooth" });
+    nameInput.focus(); nameInput.select();
+  }
+  toast("名前を書き換えてください");
+});
+$("ingList").addEventListener("click", function (e) {
+  var editName = e.target.closest("[data-edit-name]");
+  if (editName) {
+    var nameEl = document.querySelector('[data-name="' + editName.dataset.editName + '"]');
+    if (nameEl) { nameEl.focus(); nameEl.select(); }
+    return;
+  }
+  var del = e.target.closest("[data-del]");
+  if (del) {
+    var did = parseInt(del.dataset.del, 10);
+    state.items = state.items.filter(function (x) { return x.id !== did; });
+    renderItems();
+    update();
+  }
+});
+$("ingList").addEventListener("input", function (e) {
+  var pctInput = e.target.closest("[data-pct]");
+  if (pctInput) {
+    var id = parseInt(pctInput.dataset.pct, 10);
+    var it = state.items.filter(function (x) { return x.id === id; })[0];
+    if (it) { it.pct = clamp(parseNum(pctInput.value), 0, 300); update(); }
+    return;
+  }
+  var nameInput = e.target.closest("[data-name]");
+  if (nameInput) {
+    var nid = parseInt(nameInput.dataset.name, 10);
+    var nit = state.items.filter(function (x) { return x.id === nid; })[0];
+    if (nit) { nit.name = nameInput.value; update(); }
+  }
+});
+$("ingList").addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && e.target.closest && e.target.closest("[data-name]")) e.target.blur();
+});
+$("ingList").addEventListener("focusout", function (e) {
+  var pctInput = e.target.closest ? e.target.closest("[data-pct]") : null;
+  if (pctInput) {
+    var id = parseInt(pctInput.dataset.pct, 10);
+    var it = state.items.filter(function (x) { return x.id === id; })[0];
+    if (it) pctInput.value = fmtPct(it.pct);
+  }
+});
+
+$("silkChips").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-silk]");
+  if (!b) return;
+  state.silkIdx = parseInt(b.dataset.silk, 10);
+  renderSilkChips();
+  update();
+});
+$("silkApply").addEventListener("click", function () {
+  var c = calc();
+  var r = silkCalc(c);
+  var pct = Math.round(r.basePct * 10) / 10;
+  var row = findByKey("マナ絹");
+  if (row) { row.pct = pct; }
+  else { row = mkIng(drugByName("マナ絹"), pct); state.items.push(row); }
+  renderItems();
+  update();
+  toast(dispName(row.name) + "を基剤合計比 " + fmtPct(pct) + "%（" + fmt(r.g) + "g）で入れました");
+});
+
+$("copyBtn").addEventListener("click", copyRecipe);
+$("copyBtn2").addEventListener("click", copyRecipe);
+/* 入力中の値だけを初期状態に戻す。プリセットと丸め設定（0.1g/0.01g）は消さない。
+   起動時・ページ復元時にも呼ぶので、開くたびに前回の入力が残らない。 */
+function resetInputs() {
+  state.view = "formula";
+  state.mode = "base";
+  state.amount = 0;
+  state.baseUnit = "ratio";
+  state.bases = [];
+  state.items = [];
+  state.silkIdx = 2;
+  state.drugDropdownOpen = false;
+  state.baseDropdownOpen = false;
+  state.openGroups = {};
+  state.openPresetCats = {};
+  state.activePresetId = null;
+  state.editingPresetId = null;
+  state.pendingDeleteId = null;
+  state.expandedPresetId = null;
+  state.presetSectionOpen = false;
+  state.silkSectionOpen = false;
+  state.editingMixId = null;
+  state.pendingMixDeleteId = null;
+  syncSilkSection();
+  syncPresetSection();
+  /* プルダウン・折りたたみは全部閉じた状態に戻す（起動時・リセット時のデフォルト）：
+     設定パネルを閉じ、静的な details（説明・書き出し／読み込み等）もすべて閉じる。
+     薬剤／基剤のプルダウンとプリセット／マナ絹セクションは上の open フラグを
+     false にしてあり、続く render 系の sync でパネルが閉じる。 */
+  var settingsPanelEl = $("settingsPanel");
+  if (settingsPanelEl) {
+    settingsPanelEl.hidden = true;
+    $("settingsBtn").setAttribute("aria-expanded", "false");
+  }
+  document.querySelectorAll("details[open]").forEach(function (d) { d.open = false; });
+  $("amount").value = "0";
+  $("presetName").value = "";
+  $("presetIo").value = "";
+  $("modeBase").setAttribute("aria-pressed", "true");
+  $("modeTotal").setAttribute("aria-pressed", "false");
+  $("viewFormula").setAttribute("aria-pressed", "true");
+  $("viewColor").setAttribute("aria-pressed", "false");
+  syncBaseSection();
+  renderBaseRows();
+  renderItems();
+  renderPresets();
+  renderMixPresets();
+  renderSilkChips();
+  update();
+}
+$("resetBtn").addEventListener("click", function () {
+  resetInputs();
+  toast("全てリセットして空の状態に戻しました");
+});
+
+/* 起動時は必ず初期状態から始める */
+resetInputs();
+/* ブラウザのページ復元（bfcache）で前回の入力が蘇る場合も、開き直したら初期化する */
+window.addEventListener("pageshow", function (e) {
+  if (e.persisted) resetInputs();
+});
+
+/* ダブルタップズーム防止：ボタンの連打で画面が拡大しないようにする（iOS Safari対策） */
+document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+document.addEventListener("dblclick", function (e) { e.preventDefault(); }, { passive: false });
+(function () {
+  var lastTouchEnd = 0;
+  document.addEventListener("touchend", function (e) {
+    var now = Date.now();
+    var t = e.target;
+    var isTapTarget = t && t.closest && t.closest('button, .chip, .seg, summary, [role="button"]');
+    if (isTapTarget && now - lastTouchEnd <= 350) {
+      e.preventDefault();
+      /* preventDefaultで止まった2回目のタップを、ボタンのクリックとして補う */
+      var btn = t.closest("button");
+      if (btn) btn.click();
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
+})();
+</script>
+</body>
+</html>
